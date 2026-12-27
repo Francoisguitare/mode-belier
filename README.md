@@ -28,4 +28,6 @@ Site statique, sans installation : `index.html` à la racine, à servir avec Git
 
 En local : `python3 -m http.server` puis http://localhost:8000
 
+L'accueil tient sur un écran et n'a qu'un bouton, qui mène toujours à la bonne étape. Le reste est rangé dans Ressources et Progrès (`js/ecrans.js`).
+
 Les leçons s'écrivent dans `lecons/*.md`. Après une modification, `python3 outils/lecons.py` régénère `js/lecons.js`.

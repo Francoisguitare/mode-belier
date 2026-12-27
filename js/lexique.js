@@ -42,7 +42,7 @@ async function nommer(L, n, t, { intro = 0, pool = L } = {}) {
 /* ---------- La page ---------- */
 function pLexique() {
   const T = Object.keys(NOMS), c = NCROISES().length, r = T.filter(retenu).length;
-  return `<div><button class="lien" data-p="lecons">Retour aux leçons</button></div><h2 class="titre">Le lexique</h2><p class="sous">${T.length} noms. ${c ? `Tu en as croisé ${c}, et retenu ${r}.` : "Ceux que tu croises dans le jeu s'allument ici."}</p>
+  return `${retour()}<h2 class="titre">Le lexique</h2><p class="sous">${T.length} noms. ${c ? `Tu en as croisé ${c}, et retenu ${r}.` : "Ceux que tu croises dans le jeu s'allument ici."}</p>
   <div><div class="note regle"><p><b>Le nom est pour toi.</b> Il te sert à voir ce qui se passe, vite, sans te mettre à douter. À l'autre, tu le dis avec des mots simples : « là, tu changes de sujet ». Lui lancer « whataboutisme ! » ouvre un deuxième débat. Et une phrase ne fait pas une personne : tout le monde fait ça de temps en temps.</p></div>
   <button class="cta" data-jeu="nom">M'entraîner sur les noms</button>
   <form class="nomia" id="nomia"><label for="nomq">Quelqu'un t'a dit une phrase, et tu cherches son nom ?</label><textarea id="nomq" rows="2" maxlength="500" placeholder="Écris la phrase, et en deux mots qui te l'a dite"></textarea><div class="rang"><button class="b" type="submit">Demander à Claude</button></div><div id="nomr" aria-live="polite"></div></form>
