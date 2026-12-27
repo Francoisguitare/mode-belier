@@ -1,11 +1,11 @@
 // Le cursus : 18 haltes sur un sentier de montagne. « L-xx » = leçon à lire, le reste = exercices.
 // Ne jamais renommer un identifiant d'étape : la progression du joueur est enregistrée dessus.
-const animalPas = k => [`L-${k}`, ...[0, 1, 2, 3, 4].map(i => `${k}-${i}`)], refugePas = k => [`L-${k}`, `${k}-dose`, `${k}-ech`];
+const animalPas = k => [`L-${k}`, ...[0, "nom", 1, 2, 3, 4].map(i => `${k}-${i}`)], refugePas = k => [`L-${k}`, `${k}-dose`, `${k}-ech`];
 const SENTIER = [
   { id: "camp", d: "Avant d'affronter qui que ce soit : ce que tes mots font aux gens, et comment savoir à qui tu parles.", ic: "tente", t: "Camp de base", s: "La laine et les cornes", col: "#a8541c", x: 298, y: 676, sait: "Garder tes formes là où elles font du bien, et les enlever là où elles te coûtent.", pas: ["L-b1", "L-b2", "camp-gras", "L-b3", "L-b4", "camp-foi", "L-b5", "camp-dose", "L-b6", "camp-ech"] },
   { id: "flou", x: 190, y: 692, sait: "Obtenir une date, un chiffre ou un nom de quelqu'un qui tourne autour.", pas: animalPas("flou") },
   // libre : ouverte dès le début, sans avoir fini ce qui précède
-  { id: "dogme", libre: 1, x: 82, y: 676, sait: "Garder ton avis et ta décision face à quelqu'un qui a toujours raison, sans chercher à le convaincre.", pas: ["L-d1", "dogme-0", "dogme-sait", "L-d2", "dogme-1", "dogme-2", "dogme-dose", "L-d3", "dogme-vent", "dogme-3", "dogme-ech", "dogme-4"] },
+  { id: "dogme", libre: 1, x: 82, y: 676, sait: "Garder ton avis et ta décision face à quelqu'un qui a toujours raison, sans chercher à le convaincre.", pas: ["L-d1", "dogme-0", "dogme-nom", "dogme-sait", "L-d2", "dogme-1", "dogme-2", "dogme-dose", "L-d3", "dogme-vent", "dogme-3", "dogme-ech", "dogme-4"] },
   { id: "culpa", x: 106, y: 574, sait: "Dire non à quelqu'un qui a de la peine, sans te justifier et sans te durcir.", pas: animalPas("culpa") },
   { id: "r1", d: "Ta moitié, ta famille, tes amis. Ils ont droit à tes formes, et aussi à ta franchise.", ic: "coeur", t: "Ceux que tu aimes", s: "Refuge", col: "#b23a48", x: 214, y: 566, sait: "Demander, refuser et reprocher à un proche sans abîmer le lien.", pas: refugePas("r1") },
   { id: "sarca", x: 296, y: 464, sait: "Répondre à une pique sans rire jaune et sans piquer plus fort.", pas: animalPas("sarca") },
@@ -19,7 +19,7 @@ const SENTIER = [
   { id: "r5", d: "Prix, remises, délais. Obtenir mieux sans te fâcher.", ic: "balance", t: "Négocier", s: "Refuge", col: "#5f6b2b", x: 178, y: 280, sait: "Annoncer un prix, te taire, et ne pas reculer avant qu'on te le demande.", pas: refugePas("r5") },
   { id: "diver", x: 104, y: 254, sait: "Garder un seul sujet sur la table.", pas: animalPas("diver") },
   { id: "r6", d: "Des gens que tu diriges, et que tu veux garder.", ic: "groupe", t: "Ton équipe", s: "Refuge", col: "#7b3f6d", x: 130, y: 162, sait: "Demander, corriger et recadrer quelqu'un que tu veux garder.", pas: refugePas("r6") },
-  { id: "loup", x: 226, y: 166, sait: "Tenir quand tout arrive en même temps.", pas: ["L-loup", "loup-0", "loup-1", "loup-2"] },
+  { id: "loup", x: 226, y: 166, sait: "Tenir quand tout arrive en même temps.", pas: ["L-loup", "loup-0", "loup-nom", "loup-1", "loup-2"] },
   { id: "som", d: "Tu connais toutes les manœuvres. Il reste à mener des gens qui n'en font pas.", ic: "drapeau", t: "Le sommet", s: "Mener", col: "#c08a1e", x: 180, y: 66, sait: "Décider, annoncer, recadrer et réparer, avec la bonne dose à chaque fois.", pas: ["L-s1", "L-s2", "L-s3", "som-dose", "som-ech"] }
 ];
 for (const h of SENTIER) { const f = FAM[h.id]; if (f) { h.an = h.id; h.t = f.an; h.s = f.nom; h.col = f.col; h.d = `${f.fait} ${f.signe}`; } h.pas = h.pas.filter(p => !p.startsWith("L-") || LECONS[p.slice(2)]); }

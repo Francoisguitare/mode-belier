@@ -6,7 +6,7 @@ Dix adversaires en feutrine, une manœuvre chacun : le flou, la certitude (ceux 
 
 ## Le cursus
 
-18 haltes, 97 étapes, du camp de base au sommet. Une halte, c'est une leçon à lire, puis des exercices.
+18 haltes, 107 étapes, du camp de base au sommet. Une halte, c'est une leçon à lire, puis des exercices.
 
 - **Leçons** : 27 textes longs, avec des dialogues, des exemples et un quiz.
 - **Lire** : reconnaître la manœuvre.
@@ -17,6 +17,7 @@ Dix adversaires en feutrine, une manœuvre chacun : le flou, la certitude (ceux 
 - **Garder ou couper** : trier les mots qui réchauffent et les mots qui affaiblissent.
 - **Bonne foi** : distinguer quelqu'un d'honnête de quelqu'un qui esquive.
 - **Monter et redescendre** : changer de cran pendant la conversation.
+- **Comment ça s'appelle ?** : mettre un nom sur chaque procédé. Le lexique en compte 107, avec une définition, un exemple et une réponse possible (`js/noms.js`).
 - **Fait, avis ou pari** : ranger une affirmation avant d'y répondre.
 - **Du nouveau ?** : pendant que l'autre insiste, distinguer une vraie raison d'une voix qui monte.
 - **Duel** : tenir jusqu'au bout.

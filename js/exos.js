@@ -72,18 +72,18 @@ async function ranger(kind, xs, t, deja = 0, tot = xs.length) {
     const b = await clic("[data-f]", p); if (!vivant(t)) return null; const c = b.dataset.f, bon = c === r; $$("[data-f]", p).forEach(e => { if (e.dataset.f === r) e.classList.add("ok"); else if (e === b) e.classList.add("d"); }); $(".reps", p).classList.add("fini");
     if (bon) { ok++; gagner(9 + Math.min(combo, 8)); Son.fx.bon(); } else { Son.fx.non(); rat.push({ q: s.replace(/^«\s*|\s*»$/g, ""), k: "dogme", b: nom[r], w: `${why} Tu peux dire : ${kind === "vent" ? `« ${dis} »` : dis}` }); } noter(k, "r", bon); majCombo(bon); save();
     if (kind === "vent") { if (bon) { Scene3D.hit(.6); Scene3D.mood("touche", 1.2); Scene3D.lean(.1); } else Scene3D.mood("fier", 3); } else { await reveler(k, "biblio"); if (!vivant(t)) return null; Scene3D.mood(k === "foi" ? "rire" : bon ? "touche" : "fier", 1.6); }
-    p.insertAdjacentHTML("beforeend", `<div class="note"><p><b class="v ${bon ? "ok" : "d"}">${nom[r]}.</b> ${esc(why)}</p><p class="fallait"><small>Tu peux dire :</small>${esc(kind === "vent" ? `« ${dis} »` : dis)}</p><button class="cta" data-suite>Suivant</button></div>`); bas(); $("#av").style.width = (deja + i + 1) / tot * 100 + "%"; await clic("[data-suite]", p); if (!vivant(t)) return null;
+    p.insertAdjacentHTML("beforeend", `<div class="note"><p><b class="v ${bon ? "ok" : "d"}">${nom[r]}.</b> ${esc(why)}</p><p class="fallait"><small>Tu peux dire :</small>${esc(kind === "vent" ? `« ${dis} »` : dis)}</p>${nomme(xs[i][5])}<button class="cta" data-suite>Suivant</button></div>`); bas(); $("#av").style.width = (deja + i + 1) / tot * 100 + "%"; await clic("[data-suite]", p); if (!vivant(t)) return null;
   }
   return { ok, n: xs.length, rat, txt: kind === "sait" ? `${ok} phrases bien rangées sur ${xs.length}.` : `${ok} sur ${xs.length}. ${ok / xs.length >= .7 ? "Tu as regardé ce qui était nouveau, et tu n'as pas bougé pour le reste." : "Demande-toi d'abord : est-ce que j'ai appris quelque chose ?"}` };
 }
-const tirerSait = n => { const o = {}; for (const x of mix(SAITQ)) (o[x[1]] ??= []).push(x); const L = []; for (let i = 0; L.length < n; i++) for (const k of "fap") if (o[k][i] && L.length < n) L.push(o[k][i]); return mix(L); };
+const tirerSait = n => { const o = {}; for (const x of mix(SAITQ)) (o[x[1]] ??= []).push(x); const L = []; for (let i = 0; L.length < n; i++) for (const k of "fap") if (o[k][i] && L.length < n) L.push(o[k][i]); return mix(L).map(x => [...x, nomDe("s", 0, SAITQ.indexOf(x))]); };
 // Un débat entier, dans l'ordre : chaque réplique ne se juge que par rapport à ce qu'on savait déjà
 let ventDer = -1;
 async function vent(n, t, deja = 0, tot) {
   const T = []; for (let i = 0; i < n; i++) { let j; do j = Math.random() * VENT.length | 0; while (j === ventDer || T.includes(j)); ventDer = j; T.push(j); }
   const N = tot || T.reduce((a, j) => a + VENT[j].x.length, 0), R = { ok: 0, n: 0, rat: [] }; let d = deja;
   for (const j of T) { const V = VENT[j]; await face("dogme"); if (!vivant(t)) return null; reecoute = null; $("#pan").innerHTML = `<div class="note"><h3>${esc(V.t)}</h3><p>${esc(V.c)}</p><p class="veut"><b>À chaque réplique :</b> est-ce qu'il y a du nouveau ?</p><button class="cta" data-suite>Je l'écoute</button></div>`; await clic("[data-suite]", $("#pan")); if (!vivant(t)) return null;
-    const r = await ranger("vent", V.x.map(([s, z, dis, why]) => [s, z, why, dis, "dogme"]), t, d, N); if (!r) return null; d += r.n; R.ok += r.ok; R.n += r.n; R.rat.push(...r.rat); R.txt = r.txt; }
+    const r = await ranger("vent", V.x.map(([s, z, dis, why], i) => [s, z, why, dis, "dogme", nomDe("v", j, i)]), t, d, N); if (!r) return null; d += r.n; R.ok += r.ok; R.n += r.n; R.rat.push(...r.rat); R.txt = r.txt; }
   R.txt = R.txt.replace(/^\d+ sur \d+/, `${R.ok} sur ${R.n}`); return R;
 }
 
@@ -98,8 +98,8 @@ async function monter(h, t) {
   for (let i = 0; i < N; i++) {
     const [f, l, P, z, best, why] = E.tours[i]; await inconnu(lieu); if (!vivant(t)) return null; const v = () => parler("e_" + h, "t" + i); reecoute = v; v();
     const c = await demander(`<div class="bulle ${E.ecrit ? "sms" : ""}">${esc(l)}</div>`, P, t); if (c == null) return null; C.push(c);
-    const r = compter(f, z, c, "e" + h + i, best); ok += PTS[r]; if (r === "m" || r === "d") rat.push({ q: l, k: f, b: P[best], w: why, moi: P[c] }); save();
-    p.innerHTML = `<div class="note"><p><b class="v ${r}">${VERD[r]}</b> ${esc(why)}</p>${bandeau(z, c, best)}${mieux(r, c, best, P)}<button class="cta" data-suite>${i + 1 < N ? "Continuer" : "Voir ma courbe"}</button></div>`; p.scrollTop = 0;
+    const r = compter(f, z, c, "e" + h + i, best); ok += PTS[r]; if (r === "m" || r === "d") rat.push({ q: l, k: f, b: P[best], w: why, moi: P[c], nom: nomDe("t", h, i) }); save();
+    p.innerHTML = `<div class="note"><p><b class="v ${r}">${VERD[r]}</b> ${esc(why)}</p>${bandeau(z, c, best)}${mieux(r, c, best, P)}${nomme(nomDe("t", h, i))}<button class="cta" data-suite>${i + 1 < N ? "Continuer" : "Voir ma courbe"}</button></div>`; p.scrollTop = 0;
     await reveler(f, lieu); if (!vivant(t)) return null; reagir(r, f); $("#av").style.width = (i + 1) / N * 100 + "%"; await clic("[data-suite]", p); if (!vivant(t)) return null;
   }
   const q = N - ok, L = N > 6, fixe = C.every(c => c === C[0]), e = fixe ? 0 : q <= .5 ? 3 : q <= (L ? 1.5 : 1) ? 2 : q <= (L ? 2.5 : 2) ? 1 : 0;

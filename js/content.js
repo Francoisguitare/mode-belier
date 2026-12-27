@@ -395,7 +395,8 @@ const MISSIONS = [
  ["Personne ne le sait encore","À la prochaine prédiction faite avec aplomb, réponds : « ça, personne ne le sait encore ». Avec le sourire, et sans rien ajouter.",1],
  ["Qu'est-ce qui te fait dire ça ?","Pose la question à quelqu'un de très sûr. Puis écoute vraiment : il te montre quelque chose, ou il se vexe ?",1],
  ["Du nouveau ?","Pendant un désaccord, demande-toi en silence : est-ce qu'il y a du nouveau ? S'il n'y en a pas, redis la même phrase, avec les mêmes mots.",2],
- ["Le désaccord qui reste ouvert","Finis une discussion par : « on ne sera pas d'accord, et ça me va ». Parle d'autre chose, et n'y reviens pas de la journée.",3]
+ ["Le désaccord qui reste ouvert","Finis une discussion par : « on ne sera pas d'accord, et ça me va ». Parle d'autre chose, et n'y reviens pas de la journée.",3],
+ ["Trois noms dans la journée","Repère trois procédés et nomme-les dans ta tête : un modalisateur, une prétérition, une antiphrase, ce qui passe. Tu ne dis rien à personne.",1]
 ];
 
 const RANKS = [[1,"Agneau"],[3,"Jeune bélier"],[6,"Tête dure"],[10,"Bélier"],[15,"Bélier de combat"],[21,"Vieux cornu"],[28,"Chef de troupeau"]];
