@@ -1,6 +1,6 @@
 // Voix enregistrées (pistes groupées), bruitages et ambiances fabriqués en direct
 const Son = (() => {
-  let A, master, vBus, fBus, mBus, an, buf, amb, cur = null, mus = null; const bufs = new Map(), set = { voix: 1, moi: 1, fx: 1, mus: 1 };
+  let A, master, vBus, fBus, mBus, an, buf, amb, cur = null, mus = null; const bufs = new Map(), set = { muet: 0, voix: 1, fx: 1, mus: 1 };
   function start() {
     if (A) { if (A.state !== "running") A.resume().catch(() => {}); return; }
     try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
@@ -8,18 +8,18 @@ const Son = (() => {
     [vBus, fBus, mBus] = [1, .55, .5].map(g => { const n = A.createGain(); n.gain.value = g; n.connect(master); return n; });
     an = A.createAnalyser(); an.fftSize = 512; an.connect(vBus); buf = new Uint8Array(512); apply(); A.resume?.();
   }
-  function apply() { if (!A) return; fBus.gain.value = set.fx ? .55 : 0; mBus.gain.setTargetAtTime(set.mus ? .5 : 0, A.currentTime, .3); }
+  function apply() { if (!A) return; master.gain.setTargetAtTime(set.muet ? 0 : 1, A.currentTime, .03); if (set.muet) stop(); fBus.gain.value = set.fx ? .55 : 0; mBus.gain.setTargetAtTime(set.mus ? .5 : 0, A.currentTime, .3); }
   const level = () => { if (!cur || !an) return null; an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += ((v - 128) / 128) ** 2; return Math.sqrt(s / buf.length); };
   function piste(n) {
     if (!bufs.has(n)) { const p = fetch(`audio/${n}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, ko) => A.decodeAudioData(b, ok, ko))).catch(() => { bufs.delete(n); return null; }); bufs.set(n, p); while (bufs.size > 5) bufs.delete(bufs.keys().next().value); }
     else { const p = bufs.get(n); bufs.delete(n); bufs.set(n, p); } return bufs.get(n);
   }
   function stop() { const c = cur; cur = null; if (c) { c.end(); try { c.s.stop(); } catch {} } }
-  // qui : "adv" ou "moi". Se résout quand la réplique est finie (tout de suite si le son est coupé ou absent)
+  // Se résout quand la réplique est finie (tout de suite si le son est coupé ou absent)
   async function dire(qui, fam, id, on) {
-    stop(); const n = `${qui}_${fam}`, q = window.CUES?.[n]?.[id]; if (!A || !q || (qui === "moi" ? !set.moi : !set.voix)) return false;
+    stop(); const n = `${qui}_${fam}`, q = window.CUES?.[n]?.[id]; if (!A || !q || set.muet || !set.voix) return false;
     const tok = dire.t = Symbol(), b = await Promise.race([piste(n), new Promise(r => setTimeout(r, 6000, null))]); if (tok !== dire.t || !b) return false;
-    return new Promise(res => { const s = A.createBufferSource(); s.buffer = b; const g = A.createGain(); g.gain.value = qui === "moi" ? 1.15 : 1; s.connect(g); g.connect(an); let fini = 0; const end = () => { if (fini) return; fini = 1; if (cur?.s === s) cur = null; clearTimeout(tm); on?.(false); res(true); }; const tm = setTimeout(end, q[1] * 1000 + 250); cur = { s, end }; s.onended = end; on?.(true); s.start(0, q[0], q[1] + .06); });
+    return new Promise(res => { const s = A.createBufferSource(); s.buffer = b; const g = A.createGain(); s.connect(g); g.connect(an); let fini = 0; const end = () => { if (fini) return; fini = 1; if (cur?.s === s) cur = null; clearTimeout(tm); on?.(false); res(true); }; const tm = setTimeout(end, q[1] * 1000 + 250); cur = { s, end }; s.onended = end; on?.(true); s.start(0, q[0], q[1] + .06); });
   }
   const env = (g, t, a, p, d) => { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(p, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
   function ton(f, d = .2, type = "sine", p = .3, dt = 0, bus = fBus, f2) { if (!A) return; const t = A.currentTime + dt, o = A.createOscillator(), g = A.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); env(g, t, .006, p, d); o.connect(g); g.connect(bus); o.start(t); o.stop(t + d + .1); }
