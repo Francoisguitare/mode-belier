@@ -1,0 +1,132 @@
+// Le contexte de chaque réplique : qui est en face, ce qui s'est déjà passé, ce qui est en jeu.
+// C'est lui qui décide de la bonne dose. Le nombre est le cran juste : 0 Laine, 1 Clair, 2 Net, 3 Corne.
+// Même ordre que ITEMS dans content.js : ne pas intercaler, ajouter à la fin.
+const CTXT = {
+  flou: [
+    ["Il fait ton site. La moitié est payée, il a deux semaines de retard, et c'est ta troisième relance.", 2],
+    ["Un copain de dix ans. Trois cents euros prêtés en juin, et c'est déjà son deuxième « on verra ».", 2],
+    ["Tu ne le connais pas, et tu vas peut-être signer 8 000 euros. Il a déjà évité ta question une fois.", 2],
+    ["Il travaille bien et il est sympathique. Mais tu as déjà pris deux jours de congé pour rien.", 2],
+    ["C'est ton client à toi. S'il y a un problème, c'est toi qu'il appellera demain matin.", 2],
+    ["Quelqu'un de sérieux, et c'est son deuxième détour en cinq minutes. Ta réunion commence dans dix.", 2],
+    ["Tu as visité il y a trois semaines. Tu as une autre offre, et elle expire demain soir.", 2],
+    ["Un pote qui annule une fois sur deux, au dernier moment. Samedi, tu as réservé une table pour huit.", 2],
+    ["Ton troisième appel en huit jours. La personne au bout du fil n'y est pour rien.", 2],
+    ["Le client attend depuis lundi. Autour de la table, tout le monde regarde ses chaussures.", 2],
+    ["Une machine à laver de quatorze mois. La réparation coûte 280 euros.", 2],
+    ["Ton prêt est bloqué depuis un mois. C'est la quatrième « procédure » qu'on te cite.", 2]
+  ],
+  culpa: [
+    ["Ta tante. Tu étais là les trois dimanches d'avant. Celui-ci, tu as besoin de dormir.", 1],
+    ["Un bon ami. Il voudrait ta voiture pour la semaine, et tu en as besoin pour travailler.", 1],
+    ["Quelqu'un qui travaille beaucoup, c'est vrai. Le dossier devait être rendu hier.", 1],
+    ["Quatrième annulation, deux heures avant. La règle est écrite, et il l'a signée.", 2],
+    ["Tu aides depuis deux ans. En mars, tu as prévenu que tu arrêtais en juin. On est en juin.", 2],
+    ["Quelqu'un que tu aimes. Tu viens de dire que tu ne pouvais pas passer ce soir.", 1],
+    ["Il a vraiment beaucoup travaillé. Le projet devait arriver vendredi dernier.", 1],
+    ["Un copain récent. Et tu as une règle, depuis longtemps : tu ne prêtes pas d'argent.", 2],
+    ["Une séparation difficile, tu le sais, et tu as déjà aidé deux fois. Le client attend ce soir.", 1],
+    ["Tu appelles tous les dimanches, sans faute, depuis des années.", 1],
+    ["Vous vous êtes séparés il y a huit mois. Ta part est écrite dans l'accord, et jamais versée.", 2],
+    ["Un inconnu, sur ton palier. Tu as déjà dit non une fois, gentiment.", 2]
+  ],
+  sarca: [
+    ["Tu arrives à l'heure pile. C'est sa troisième pique de la semaine, devant les autres.", 2],
+    ["L'ami d'une amie. À chaque dîner, il recommence, et toujours devant tout le monde.", 2],
+    ["Tu viens de présenter ton travail. C'est la première fois qu'on te parle comme ça ici.", 1],
+    ["Tu viens de dire que sa blague allait trop loin. Hier, il avait déjà fait la même.", 3],
+    ["Un cousin, au repas de Noël. Tu viens d'annoncer que tu te lances.", 2],
+    ["Il le refait à chaque repas, devant les enfants. Tu lui en as déjà parlé, seul à seul.", 3],
+    ["Un bon client, livré en retard. Il a peut-être une vraie raison d'être fâché.", 1],
+    ["Dix personnes lisent. Tu as mis deux jours à répondre, et rien n'était urgent.", 2],
+    ["Vingt ans de maison. Mais ce dossier t'a été confié à toi, par écrit.", 3],
+    ["Tu diriges depuis un mois. Il voulait le poste, et il recommence à chaque réunion.", 3],
+    ["Un oncle, à table. Il répète ça depuis que tu as quinze ans.", 2],
+    ["Un concurrent que tu croises deux fois par an. Trois clients écoutent.", 2]
+  ],
+  passif: [
+    ["Ta moitié. Tu as prévu de sortir samedi, et d'habitude, ça ne pose pas de problème.", 1],
+    ["C'est vrai qu'il s'en est chargé deux fois de suite. Le ton, lui, est nouveau.", 1],
+    ["Quelqu'un de ton équipe. Tu as décidé vite, et tu as oublié de demander son avis.", 1],
+    ["Tu ne sais pas de quoi il parle. Peut-être de la place de parking.", 1],
+    ["Ta moitié, depuis ce matin. Tu as déjà demandé une fois ce qui n'allait pas.", 1],
+    ["Un partenaire que tu connais peu. Tu as vérifié : il l'avait bien écrit, une fois.", 1],
+    ["Dix-huit heures. Ta journée est finie, et ton travail aussi.", 2],
+    ["La mère de ta moitié. Tu vas la revoir toute ta vie, et les enfants écoutent.", 2],
+    ["Tu as reçu tout le monde hier soir. Il est parti tôt, sans rien dire.", 1],
+    ["Tu viens d'annoncer un nouveau planning. Cette personne a souvent de bonnes idées, et là, elle se ferme.", 1],
+    ["C'était son rendez-vous chez le médecin. Tu avais promis d'appeler à midi.", 1],
+    ["Votre premier projet ensemble. Il hésite à te dire quelque chose d'important.", 1]
+  ],
+  barat: [
+    ["Un inconnu, dans un magasin. 9 000 euros, et ça fait quarante minutes qu'il te parle.", 2],
+    ["Tu venais pour une vidange. Tu ne le connais pas, et il a peut-être raison.", 1],
+    ["Un inconnu, en pleine réunion. Tu n'as jamais demandé qu'on t'appelle.", 2],
+    ["Premier rendez-vous. Ils demandent 3 000 euros par mois, pendant un an.", 2],
+    ["Deux compliments, puis trois reproches, en vingt minutes. Le programme coûte 4 000 euros.", 3],
+    ["Il te confie toujours ce qu'il n'a pas envie de faire. Ta semaine est déjà pleine.", 2],
+    ["Tu appelais pour autre chose. Ton contrat actuel te convient très bien.", 2],
+    ["Tu as visité il y a dix minutes. C'est l'achat le plus important de ta vie.", 2],
+    ["Il ajoute 400 euros de « frais habituels ». Ton contrat fait deux pages, et tu l'as relu.", 2],
+    ["Un vrai ami, enthousiaste et sincère. Il a mis toutes ses économies dedans.", 1],
+    ["Tu as déjà dit que tu allais réfléchir. Il baisse la voix et regarde autour de lui.", 2],
+    ["Quelqu'un de stressé, qui récite son texte. Il est peut-être excellent.", 1]
+  ],
+  recrit: [
+    ["Deuxième fois qu'il « oublie » un prix. Cette fois, son mail est sous tes yeux.", 2],
+    ["Ça a mal tourné, et on vient de demander qui avait eu l'idée.", 2],
+    ["Son premier oubli depuis un an. Le client attend le document ce matin.", 1],
+    ["Tu racontes ce qui t'a fait mal hier. C'est la troisième fois qu'on te répond que tu exagères.", 2],
+    ["Vous aviez fait le tour des pièces ensemble. Le devis est dans ta boîte mail.", 2],
+    ["Il a raconté ton secret à deux personnes. Tu lui en parles, calmement.", 2],
+    ["Une voiture louée, 400 euros de caution. Tu as tout photographié au départ.", 2],
+    ["Une décision à 20 000 euros. Tu te souviens très bien de ce déjeuner.", 2],
+    ["Il a commencé il y a quinze jours. Il est déçu, et il a peut-être mal compris.", 1],
+    ["Il devait t'envoyer le fichier hier. C'est son troisième mail « perdu » du mois.", 2],
+    ["Vous vous recroisez après trois ans, devant quelqu'un que tu viens de rencontrer.", 2],
+    ["Assemblée de copropriété. On te demande 1 800 euros pour la façade.", 2]
+  ],
+  intim: [
+    ["Trente ans de métier, et très sûr de lui. Tu as posé une question simple sur un chiffre.", 1],
+    ["Il veut un remboursement hors délai. C'est son deuxième appel, sur le même ton.", 2],
+    ["Sur le pas de ta porte. Il crie, il reste à distance, et tu peux fermer.", 3],
+    ["Tu as demandé un geste après deux livraisons ratées. Il a autant besoin de toi que toi de lui.", 2],
+    ["Une salle de cent personnes. Ta question est sincère, et elle est bonne.", 2],
+    ["Une réunion à quatre. C'est la cinquième fois qu'il te coupe.", 2],
+    ["Tu n'as rien à te reprocher, et tu ne connais rien au droit.", 2],
+    ["Quelqu'un de correct, d'habitude, et sous pression aujourd'hui. Sa décision change tes horaires.", 1],
+    ["Un ancien associé, dans un café. Il y a du monde autour, tu ne risques rien.", 2],
+    ["Un contrat de douze pages. Tu l'as entre les mains depuis quatre minutes.", 2],
+    ["On a déjà remporté ton plat une fois. Il est revenu aussi froid.", 2],
+    ["Deux heures d'attente. Tu n'as pas haussé le ton une seule fois.", 3]
+  ],
+  diver: [
+    ["Un ami. Trois cents euros depuis un an, et c'est la première fois que tu oses en parler.", 1],
+    ["Son quatrième retard du mois. Paul n'est pas là pour se défendre.", 2],
+    ["Ta moitié. Longue journée pour vous deux, et tu as posé une question simple.", 1],
+    ["Tu lui avais tout écrit, et il avait répondu « parfait ». C'est son deuxième report.", 2],
+    ["Tu viens de demander à ton cousin quand il te rend ta tente. Elle est partie en août.", 1],
+    ["Vous vous plaignez ensemble depuis dix minutes, c'est agréable. Et son rapport devait arriver lundi.", 1],
+    ["Tu viens de lui demander de ne plus se moquer d'elle devant les invités.", 2],
+    ["Votre premier contrat ensemble. Dix jours de retard, et ta deuxième relance.", 2],
+    ["Vingt-trois heures, un mardi. C'est la première fois que tu montes lui parler.", 1],
+    ["Tu essaies d'en parler depuis trois semaines. À chaque fois, il y a plus important.", 3],
+    ["Ton frère. Tu attends sa réponse depuis un mois, pour la maison de vos parents.", 1],
+    ["Quelqu'un que tu aimes. Le message s'est affiché sous tes yeux, sur la table.", 2]
+  ],
+  foi: [
+    ["Sa première commande chez toi. L'erreur vient de ton côté.", 1],
+    ["Il faut du courage pour venir te dire ça, à toi, qui diriges.", 1],
+    ["Il travaille bien depuis un mois, et il t'appelle avant que tu ne demandes.", 1],
+    ["Un vieil ami. Tu avais complètement oublié votre rendez-vous.", 0],
+    ["Vous êtes d'accord sur presque tout. Il a passé sa soirée à vérifier.", 1],
+    ["Quelqu'un de fiable. Ta réunion est seulement après-demain.", 1],
+    ["Six mois ensemble, toujours correct, toujours à l'heure.", 1],
+    ["Il a lu tout ton dossier avant de te recevoir.", 1],
+    ["Ta moitié, un soir. C'est dit doucement.", 0],
+    ["Cinq ans que vous travaillez ensemble. Il n'a jamais menti sur un prix.", 1],
+    ["Personne n'avait rien vu. Cette personne aurait pu se taire.", 1],
+    ["Tu as fêté un anniversaire. C'est la première fois qu'elle vient sonner chez toi.", 1]
+  ]
+};
+if (typeof module !== "undefined") module.exports = { CTXT };

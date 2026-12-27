@@ -1,7 +1,8 @@
 // Scène 3D : personnages sculptés, décor flou, caméra à la première personne.
 const Scene3D = (() => {
   const T = THREE, LOW = /Mobi|Android|iPhone|iPad/.test(navigator.userAgent);
-  let R, cam, sc, key, rim, hemi, back, table, cv, char = null, horns = null, ready = false, t0 = 0, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let R, cam, sc, key, rim, rim2, hemi, back, table, cv, char = null, horns = null, ready = false, t0 = 0, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const SIL = { value: 0 }; // 1 = silhouette anonyme
   const cache = {}, S = { lean: 0, leanT: 0, shake: 0, talk: 0, mood: "neutre", moodT: 0, hit: 0, charge: 0, chargeV: 0, horn: 0, hornT: 0, look: [0, 0], frame: .5, zoom: 1, dust: [] , par: [0, 0] };
   const b64 = (s, C) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new C(u.buffer); };
 
@@ -9,11 +10,11 @@ const Scene3D = (() => {
     const m = new T.MeshStandardMaterial({ roughness: opt.rough ?? .82, metalness: 0 });
     m.userData.u = { hue: { value: 0 }, fuzz: { value: opt.fuzz ?? .55 }, gr: { value: opt.grain ?? 1 }, flash: { value: 0 } };
     m.onBeforeCompile = s => {
-      Object.assign(s.uniforms, m.userData.u);
+      Object.assign(s.uniforms, m.userData.u, { sil: SIL });
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aCol;varying vec4 vC;varying vec3 vO;")
         .replace("#include <begin_vertex>", "#include <begin_vertex>\nvC=aCol;vO=position;");
       s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
-varying vec4 vC;varying vec3 vO;uniform float hue,fuzz,gr,flash;
+varying vec4 vC;varying vec3 vO;uniform float hue,fuzz,gr,flash,sil;
 float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 vec3 hr(vec3 c,float a){vec3 k=vec3(.57735);return c*cos(a)+cross(k,c)*sin(a)+k*dot(k,c)*(1.-cos(a));}
@@ -23,6 +24,7 @@ vec3 bc=pow(vC.rgb,vec3(2.2));if(hue!=0.)bc=max(hr(bc,hue),0.);diffuseColor.rgb=
         .replace("#include <normal_fragment_maps>", `vec3 dp1=dFdx(vViewPosition),dp2=dFdy(vViewPosition);float hx=dFdx(gB),hy=dFdy(gB);vec3 r1=cross(dp2,normal),r2=cross(normal,dp1);float dt=dot(dp1,r1);
 vec3 g=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal+g*.0085*gr);`)
         .replace("#include <output_fragment>", `float fr=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),2.6);outgoingLight+=diffuseColor.rgb*fr*fuzz*vC.a*(vec3(.6)+reflectedLight.directDiffuse*3.);outgoingLight*=mix(.6,1.,vC.a);outgoingLight+=vec3(1.,.9,.8)*flash;
+outgoingLight=mix(outgoingLight,vec3(.010,.006,.010)+vec3(1.,.70,.44)*fr*.62*clamp(normal.y*.45+.62,0.,1.),sil);
 #include <output_fragment>`);
     };
     return m;
@@ -102,7 +104,7 @@ vec3 g=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal+g*.0085*gr);`)
     sc = new T.Scene(); cam = new T.PerspectiveCamera(28, 1, .1, 60); sc.add(cam);
     hemi = new T.HemisphereLight(0xffe9d0, 0x2a1a22, .55); sc.add(hemi);
     key = new T.SpotLight(0xffe2bd, 2.6, 0, .55, .7, 0); key.position.set(-4.2, 5.2, 7); key.target.position.set(0, -.6, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.camera.near = 4; key.shadow.camera.far = 16; sc.add(key, key.target);
-    rim = new T.DirectionalLight(0xff5a3c, 2.4); rim.position.set(4, 2.5, -4); sc.add(rim); const rim2 = new T.DirectionalLight(0xbfd6ff, .9); rim2.position.set(-5, 1.5, -3); sc.add(rim2);
+    rim = new T.DirectionalLight(0xff5a3c, 2.4); rim.position.set(4, 2.5, -4); sc.add(rim); rim2 = new T.DirectionalLight(0xbfd6ff, .9); rim2.position.set(-5, 1.5, -3); sc.add(rim2);
     back = new T.Mesh(new T.PlaneGeometry(26, 26), new T.MeshBasicMaterial({ toneMapped: false })); back.position.set(0, .5, -9); if (!window.THUMB) sc.add(back);
     table = new T.Mesh(new T.BoxGeometry(14, .3, 2.6), new T.MeshStandardMaterial({ color: 0x4a2615, roughness: .45 })); table.position.set(0, -3.15, 1.9); table.receiveShadow = true; sc.add(table);
     const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.BufferAttribute(new Float32Array(60 * 3).fill(99), 3)); S.pts = new T.Points(pg, new T.PointsMaterial({ color: 0xffe3b0, size: .09, transparent: true, opacity: .9, depthWrite: false })); S.pts.frustumCulled = false; sc.add(S.pts);
@@ -118,6 +120,8 @@ vec3 g=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal+g*.0085*gr);`)
   const ez = (a, b, r, dt) => a + (b - a) * (1 - Math.exp(-r * dt));
   function step(dt, t) {
     S.shake = Math.max(0, S.shake - dt * 2.2); S.lean = ez(S.lean, S.leanT, 2.5, dt); S.hit = Math.max(0, S.hit - dt * 1.7); S.horn = ez(S.horn, S.hornT, 5, dt); S.moodT = Math.max(0, S.moodT - dt); if (S.moodT === 0) S.mood = "neutre"; S.enter = Math.min(1, (S.enter || 0) + dt * 1.8);
+    // à contre-jour : on voit quelqu'un, sans savoir qui
+    const om = S.om = ez(S.om || 0, S.ombre ? 1 : 0, S.ombre ? 12 : 5, dt); key.intensity = 2.6 * (1 - .985 * om); hemi.intensity = .55 * (1 - .9 * om); rim.intensity = 2.4 + om * 1.6; rim2.intensity = .9 + om * .9; SIL.value = om; if (char) for (const [bw, gl] of char.userData.eyes) { bw.children[0].material.color.setScalar(1 - .985 * om); gl.visible = om < .4; }
     if (S.chargeV) { S.charge += dt * 3.1; if (S.charge >= 1 && !S.boom) { S.boom = 1; S.hit = 1.3; S.shake = calm ? 0 : 1.1; burst(); S.onBoom?.(); } if (S.charge >= 2.2) { S.chargeV = S.charge = S.boom = 0; } }
     const c = S.charge, push = c <= 0 ? 0 : c < .35 ? -c * 1.2 : c < 1 ? -.42 + (c - .35) / .65 * 3.4 : Math.max(0, 2.98 - (c - 1) * 2.6);
     const asp = cam.aspect, need = Math.max(3.55 / asp, 5.1) * S.zoom, f = Math.tan(cam.fov * Math.PI / 360), D = need / (2 * f) / (asp < .8 ? Math.max(.62, 1 - S.frame) + .10 : 1), vh = 2 * f * D;
@@ -163,6 +167,7 @@ vec3 g=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal+g*.0085*gr);`)
     hit: (v = 1) => { S.hit = v; S.shake = calm ? 0 : v * .5; },
     shake: v => S.shake = calm ? 0 : v,
     horns: on => S.hornT = on ? 1 : 0,
+    ombre: on => S.ombre = on ? 1 : 0,
     charge: cb => { S.onBoom = cb; S.charge = .01; S.chargeV = 1; S.boom = 0; }
   };
 })();
