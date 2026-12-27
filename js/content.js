@@ -7,6 +7,8 @@ const MOVES = {
   preuve: { n: "Faire prouver",     d: "Il affirme, donc c'est à lui de montrer.", ex: "Montre-moi." },
   revenir:{ n: "Encaisser, revenir",d: "Tu accordes un bout, puis tu reviens à ta demande.", ex: "Possible. Et ma réponse ?" },
   ligne:  { n: "Poser la ligne",    d: "Ce que tu n'acceptes pas, et ce qui se passe si ça continue.", ex: "Tu baisses d'un ton ou j'arrête là." },
+  avis:   { n: "Garder ton avis",   d: "Tu dis ce que tu penses, à la première personne, une seule fois. Tu n'attends pas son accord.", ex: "Moi, je vois ça autrement." },
+  doute:  { n: "Remettre le doute", d: "Il annonce une certitude. Tu dis tranquillement ce que personne ne sait.", ex: "Ça, personne ne le sait encore." },
   sortir: { n: "Couper court",      d: "C'est toi qui décides quand la discussion est finie.", ex: "On s'arrête là." },
   ouvrir: { n: "Reconnaître",       d: "En face, c'est honnête : tu écoutes et tu assumes.", ex: "Tu as raison, je corrige." }
 };
@@ -17,6 +19,11 @@ const FAM = {
     veut: "Que tu repartes sans rien, mais rassuré.", par: ["clou", "nom", "rep"],
     lecon: "Écoute-moi bien, petit. Quand quelqu'un te répond long et que tu n'as rien appris, c'est de l'encre. Ne cherche pas à comprendre l'encre. Pose une question à laquelle on répond par un mot." ,
     dem: "Je veux une date de livraison." },
+  dogme: { an: "Le hibou", nom: "La certitude", col: "#4a5470", col2: "#1b2033", lieu: "biblio",
+    fait: "Il affirme, et il n'écoute plus.", signe: "« C'est évident », « tout le monde le sait », « un point c'est tout ». Une certitude entière, aucune source, et ta question le vexe.",
+    veut: "Que tu prennes son assurance pour une preuve.", par: ["avis", "doute", "preuve"],
+    lecon: "Celui-là, petit, tu ne le feras jamais changer d'avis. Alors n'essaie pas. Sa voix est sûre, et ça ne prouve rien. Dis ce que tu penses, une fois, tranquillement. Puis garde tes sabots au sol. Tu n'as pas besoin qu'il soit d'accord.",
+    dem: "Moi, je vois ça autrement." },
   culpa: { an: "Le crocodile", nom: "La culpabilité", col: "#3f7a4a", col2: "#17331f", lieu: "salon",
     fait: "Il pleure pour que tu paies.", signe: "« Après tout ce que j'ai fait », « tu me déçois », « moi à ta place ». On ne parle plus du sujet, on parle de toi.",
     veut: "Que tu cèdes pour ne plus te sentir mauvais.", par: ["revenir", "rep", "mur"],
@@ -63,7 +70,7 @@ const FAM = {
     lecon: "Attention, petit. Si tu charges tout le monde, tu n'es plus un bélier, tu es un problème. Quand on te donne un fait précis et une demande claire, tu écoutes. Reconnaître une erreur sans trembler, c'est aussi de la force.",
     dem: "" }
 };
-const ORDER = ["flou", "culpa", "sarca", "passif", "barat", "recrit", "intim", "diver"];
+const ORDER = ["flou", "dogme", "culpa", "sarca", "passif", "barat", "recrit", "intim", "diver"];
 
 const ITEMS = {
 flou: [
@@ -79,6 +86,26 @@ flou: [
 ["Réunion, le devis n'est pas parti","Disons qu'on a tous une part de responsabilité là-dedans.","nom","« Tous », c'est personne. Qui devait envoyer le devis ?","C'est vrai, j'aurais dû vérifier moi aussi.","Non, c'est toi le nul, comme d'habitude.","Tu es honnête, alors tu prends ta part. Lui en profite pour cacher la sienne."],
 ["Garantie d'un appareil","Techniquement, ce n'est pas prévu par la garantie, mais ce n'est pas exclu non plus.","clou","C'est couvert, oui ou non ?","Ah… et du coup, vous me conseillez quoi ?","Vous n'y connaissez rien, passez-moi quelqu'un.","Demander conseil à celui qui t'embrouille, c'est lui donner le volant."],
 ["À la banque","C'est une procédure, vous savez. Je ne maîtrise pas tout.","clou","Qui décide ? Donnez-moi son nom.","Oui, je sais, ce n'est pas votre faute.","C'est ça, cachez-vous derrière votre ordinateur.","Il n'est pas responsable ? Très bien. Quelqu'un l'est, et il a un nom."]
+],
+dogme: [
+["Ton beau-frère, à table","Dans cinq ans, plus personne n'achètera de voiture. C'est mathématique.","doute","Dans cinq ans, personne ne le sait encore. Tu me passes le pain ?","Ah bon ? Oui, sûrement, tu suis tout ça de bien plus près que moi, de toute façon.","Encore une de tes grandes théories à deux balles.","C'est un pari sur l'avenir, habillé en calcul. Tu remets le doute à sa place. Tu n'as même pas besoin d'avoir un avis contraire."],
+["Ton associé","Cette offre ne marchera jamais. Je le sens, et je me trompe rarement.","preuve","Qu'est-ce que tu as vu qui te fait dire ça ?","Ah… bon, si tu le sens comme ça, on laisse tomber.","Tu te trompes tout le temps, oui.","Il a peut-être vu quelque chose. Demande-le. S'il n'y a que « je le sens », tu sauras quel poids lui donner."],
+["Un ami","La montagne en hiver, c'est sinistre. Franchement, sinistre.","avis","Moi, j'adore ! Tu iras à la mer, et tu m'enverras une carte.","C'est vrai que c'est un peu triste, maintenant que tu le dis…","Tu dis ça parce que tu n'y connais rien.","Il a dit son goût, sans nuance. Il ne t'a rien pris. Il y a deux avis sur la montagne, et tout va bien."],
+["Réunion, un collègue","Tout le monde sait que les clients détestent recevoir des mails.","preuve","« Tout le monde », c'est qui ? On a des chiffres ?","Oui, c'est vrai, on l'entend souvent en ce moment, tu dois avoir raison.","Tout le monde, c'est toi et ton nombril.","« Tout le monde » n'est jamais dans la pièce. Une question simple, et on repart de ce qu'on sait."],
+["Un consultant","Croyez-moi, j'ai vingt ans de métier. C'est comme ça, et pas autrement.","preuve","Vos vingt ans m'intéressent. Montrez-moi un cas où ça a marché.","Vingt ans, ah oui, quand même… Bon, dans ce cas, je vous suis les yeux fermés.","Vingt ans d'erreurs, ça compte aussi ?","L'expérience compte, et elle doit pouvoir se montrer. S'il sait, il aura un exemple en dix secondes."],
+["Un collègue, troisième prévision","Cette fois, c'est sûr à cent pour cent : on signe vendredi.","doute","J'espère. Je prépare quand même un plan B pour lundi.","Génial ! Alors je réserve tout dès ce soir !","Comme les deux dernières fois, c'est ça ? Tu as du culot, monsieur cent pour cent.","Son passé te sert à décider. Lui remettre ses erreurs sous le nez ouvre un procès, et tu n'as toujours pas de plan B."],
+["Ton oncle","À ton âge, on ne change pas de métier. Un point, c'est tout.","avis","Je sais que tu t'inquiètes. J'ai décidé, je commence en mars.","Tu as peut-être raison, je vais encore attendre un peu…","Occupe-toi de ta vie, elle n'est pas si brillante.","Il t'aime, et il est sûr de lui. Tu reconnais l'inquiétude, et tu annonces une décision déjà prise."],
+["Le même débat, vingt minutes plus tard","Mais enfin, c'est évident ! N'importe qui de sensé te le dira !","rep","On a chacun dit trois fois la même chose. Je vois toujours ça autrement.","Bon, bon, d'accord, tu as sûrement raison, je n'avais pas vu ça sous cet angle.","C'est toi qui n'es pas sensé, mon pauvre.","Rien de nouveau, seulement plus de volume. Tu redis ta phrase. Si tu cèdes pour avoir la paix, il croira que crier marche."],
+["Une connaissance, sur ta santé","Les médecins n'y comprennent rien. Arrête ton traitement, tu verras.","mur","Mon traitement, j'en parle avec mon médecin.","Ah oui ? Et tu prendrais quoi, toi, à la place ?","C'est à cause de gens comme toi qu'on meurt.","Le sujet n'est pas ouvert à la discussion. Une phrase, un point. Aucune raison à donner, donc aucune prise."],
+["Fin de dîner","Tu ne m'as toujours pas répondu ! Avoue que j'ai raison !","sortir","On ne sera pas d'accord ce soir, et ça me va. Qui veut du dessert ?","Oui, oui, tu as raison, voilà… Je n'aurais pas dû lancer ce sujet, pardon.","Avoue surtout que tu fatigues tout le monde.","Il lui faut ta signature. Rien ne t'oblige à la donner, et tu peux fermer la discussion sans claquer la porte."],
+["Un client","Votre méthode est dépassée. Tous les spécialistes le disent.","preuve","Lequel ? Envoyez-moi l'article, je le lirai.","Ah mince… Vous pensez que je devrais tout refaire ?","Vos spécialistes, ils vendent quoi, au juste ?","S'il y a un article, tu apprendras quelque chose. S'il n'y en a pas, il vient de donner son avis, et c'est son droit."],
+["Ton associé, sur ton projet à toi","Tant que tu ne m'as pas prouvé que j'ai tort, on ne bouge pas.","ligne","Je n'ai pas à te le prouver. C'est ma décision, et on commence lundi.","D'accord, je te refais un dossier complet pour jeudi.","Tu bloques tout parce que tu es borné.","Il a retourné la charge de la preuve et s'est donné un droit de veto. C'est à toi de décider : tu décides."],
+["Une voisine, dans l'ascenseur","De toute façon, les gens ne changent pas. Jamais.","avis","Moi, j'en ai vu changer. Bonne journée à vous !","C'est vrai, au fond, personne ne change…","Vous, en tout cas, c'est sûr que non.","Aucun enjeu, trois étages. Tu dis ce que tu penses avec le sourire, et chacun rentre chez soi."],
+["Réunion, on range déjà les chaises","Bon, c'est réglé, on est tous d'accord.","avis","Pas tous. Je vois ça autrement, et je veux que ce soit noté.","Euh… oui, enfin, plus ou moins, on va dire.","Tu fais les questions et les réponses, comme d'habitude !","Un « tous » qui te compte dedans sans te demander. Deux phrases, et ton silence ne servira pas d'accord."],
+["Un débat par messages","Fais tes recherches, et tu comprendras que j'ai raison.","preuve","C'est toi qui l'affirmes. Envoie-moi ta source.","D'accord, je vais chercher ça ce soir, promis.","Tes recherches à toi, c'est trois vidéos.","Celui qui affirme apporte la preuve. Sinon, tu passes ta soirée à travailler pour lui."],
+["Un responsable, sur ta proposition","Si tu connaissais vraiment ton métier, tu serais de mon avis.","revenir","On peut connaître son métier et ne pas être d'accord. Ma proposition reste la même.","Tu me fais douter… Je manque peut-être d'expérience.","Et toi, si tu connaissais un peu mieux le tien, on n'en serait pas là aujourd'hui.","Il ne parle plus de la proposition, il parle de toi. Tu ne défends pas ton honneur, tu reviens au sujet."],
+["Un vieil ami","L'an dernier, tu avais tort. Alors cette fois, écoute-moi.","revenir","L'an dernier, oui, j'avais tort. Et cette fois, tu as vu quoi ?","Oui… après ce qui s'est passé, je préfère te laisser décider pour nous deux.","Et toi, tu veux que je te sorte ta liste ?","Tu reconnais ce qui est vrai, sans payer deux fois. Une erreur passée ne décide pas du sujet d'aujourd'hui."],
+["Deux jours après la discussion","Alors, tu as réfléchi ? Tu vois bien que j'avais raison.","avis","J'ai réfléchi. Et je vois toujours ça autrement.","Oui, enfin, je ne sais plus trop, à force…","J'ai surtout réfléchi à ne plus te parler.","Tu as vraiment réfléchi, tu peux le dire. Le résultat t'appartient, même s'il ne lui plaît pas."]
 ],
 culpa: [
 ["Repas de famille","Après tout ce qu'on a fait pour toi, tu ne peux même pas venir dimanche ?","revenir","Vous avez fait beaucoup, et je ne l'oublie pas. Dimanche, je ne viens pas.","Non mais c'est juste que j'ai énormément de travail, tu comprends…","Ça va, change de disque !","Tu reconnais, tu maintiens. Dès que tu expliques, il attaque l'explication."],
@@ -221,6 +248,21 @@ flou: { titre: "La pieuvre", role: "Ton prestataire. Le site devait être livré
   ["Je dirais… dans les jours qui viennent. Une semaine, dix jours, par là.",["Tu tournes autour. Donne-moi un jour et une heure.","nom"],"On dit dix jours, alors ?","Bon, dix jours, ça me va.","Tu ne sais même pas compter ?","« Par là » n'est pas dans le calendrier."],
   ["Je ne peux pas te donner une date comme ça, ce ne serait pas sérieux.",["Ce qui n'est pas sérieux, c'est deux semaines de retard. Une date.","rep"],"Donne-moi au moins une estimation.","Oui, je comprends, je ne veux pas te mettre la pression.","Pas sérieux ? C'est toi le guignol.","Il retourne le mot « sérieux ». Tu le retournes à ton tour et tu répètes."],
   ["Mercredi, si tout va bien. Mais je ne garantis rien.",["Mercredi dix-sept heures, ou j'annule et tu me rembourses l'acompte.","ligne"],"Mercredi, je note, essaie de t'y tenir.","Mercredi si possible, super, merci !","T'as intérêt, sinon je te démonte.","Une date, une heure, une conséquence. Là, tu tiens quelque chose."]] },
+dogme: { titre: "Le hibou", fin: "Tu n'as pas bougé", role: "Ton associé. Tu as décidé de lancer en mars.", ctx: "Le calendrier, c'est toi qui le décides. L'an dernier, il était aussi sûr de lui, et vous avez remboursé onze clients.", dem: "On lance en mars.",
+  regle: "Il ne changera pas d'avis, et tu n'en as pas besoin. La jauge mesure ta place à toi. Tiens ta décision, sans chercher à le convaincre et sans l'écraser.",
+  mou: ["Ah, tu vois, tu y viens.","Voilà. Je savais que tu finirais par comprendre.","C'est ce que je dis depuis le début."],
+  fer: ["Hmm. Tu verras bien.","Moi, je maintiens.","Tu as tort. Enfin… c'est toi qui décides."],
+  dur: ["Tu t'énerves, donc tu sais que j'ai raison.","Quand on n'a plus d'arguments, on insulte."],
+  win: "Je reste persuadé que tu as tort. Bon. Mars. Je préviens l'équipe.", lose: "Janvier, donc ! Crois-moi, tu me remercieras.",
+  r: [
+  ["Mars ? Mais non. Il faut lancer en janvier, c'est évident.",["Moi, je vois ça autrement. On lance en mars.","avis"],"Mars me semble mieux, parce que janvier est chargé, et puis il y a les vacances…","Tu crois ? Bon, janvier, alors, pourquoi pas…","Évident pour quelqu'un qui ne réfléchit pas.","« C'est évident » n'est pas une raison. Tu poses ton avis une fois, et la décision avec. Trois explications lui donneraient trois débats."],
+  ["Je connais ce marché par cœur. En mars, ce sera trop tard, c'est certain.",["Ce que fera le marché en mars, personne ne le sait encore.","doute"],"Trop tard, trop tard… je ne pense pas, quand même.","Tu le connais mieux que moi, c'est vrai.","Par cœur ? Tu t'es planté l'an dernier.","Il vend une prévision comme un fait. Tu n'as pas à prédire le contraire. Tu remets seulement le brouillard où il est."],
+  ["Je ne me trompe jamais sur ces choses-là.",["Qu'est-ce qui te ferait changer d'avis ?","preuve"],"Jamais, jamais… tu exagères un peu.","C'est vrai que tu as du flair.","Jamais ? Tu veux la liste ?","Sa réponse va te dire si une discussion est possible. La liste de ses erreurs ouvrirait un procès, et il adore plaider."],
+  ["Rien. Rien ne me fera changer d'avis, parce que j'ai raison.",["Alors on peut arrêter d'en débattre. On lance en mars.","sortir"],"Essaie au moins d'écouter mes arguments.","Bon… laisse-moi te refaire un dossier complet.","Tu es complètement borné, ma parole.","Il vient de te le dire lui-même : aucune raison ne suffira. Tu n'as donc plus à en chercher. Quel repos."],
+  ["L'an dernier, tu m'as écouté, et on a bien fait !",["L'an dernier, on a remboursé onze clients. Je prends deux mois de plus.","revenir"],"Bien fait, bien fait… ça dépend comment on regarde.","C'est vrai que sans toi, on n'aurait rien lancé.","C'était une catastrophe, et c'était ta faute.","Un fait, un chiffre, et « on ». Le passé te sert à décider, pas à l'humilier. Il n'a rien à plaider."],
+  ["Tu manques de courage, voilà tout. Un vrai chef, il fonce.",["Peut-être. On lance en mars.","revenir"],"Ça n'a rien à voir avec le courage, je t'assure.","C'est vrai que j'hésite beaucoup, en ce moment…","Et toi, tu manques de cervelle.","Il n'a plus rien sur mars, alors il parle de toi. « Peut-être » laisse passer la balle, et tu reviens au calendrier."],
+  ["Toute l'équipe pense comme moi. Toute l'équipe !",["Je leur demanderai moi-même. D'ici là, c'est mars.","preuve"],"Ah ? Ils ne m'ont rien dit, c'est bizarre.","Ah… si tout le monde est contre moi, alors…","Ils te disent ça pour que tu les lâches.","« Toute l'équipe » n'est pas dans la pièce. Tu iras vérifier, vraiment. Et tu ne bouges pas pour une foule qu'on ne voit pas."],
+  ["Je te le dis une dernière fois : tu fais une erreur énorme.",["C'est noté. Tu n'es pas d'accord, et on lance en mars.","avis"],"J'espère que non… On verra bien, de toute façon.","Tu me fais douter… On en reparle demain ?","L'erreur, c'était de travailler avec toi.","Tu le dis tout haut : vous n'êtes pas d'accord. Son désaccord peut rester dans la pièce. Ta décision aussi."]] },
 culpa: { titre: "Le crocodile", role: "Ta tante. Elle a décidé que tu venais dimanche. Tu as dit non.", dem: "Je ne viendrai pas dimanche.",
   mou: ["Ah, je savais que tu avais bon cœur.","Voilà, tu vois que ce n'est pas si compliqué.","Tu me rassures, mon grand."],
   fer: ["Oh…","Eh bien. Tu as changé, toi.","Ah bon. C'est comme ça."],
@@ -349,7 +391,11 @@ const MISSIONS = [
  ["Pose une vraie ligne","Dis ce que tu n'acceptes plus, et ce que tu feras. Puis fais-le si ça arrive.",3],
  ["Reconnais sans trembler","Une critique juste ? « Tu as raison, je corrige. » Rien d'autre.",3],
  ["Le merci précis","Remercie quelqu'un avec un détail que personne d'autre n'aurait remarqué. Aucune demande derrière.",1],
- ["Redescends à voix haute","Quelqu'un que tu as recadré fait bien, maintenant ? Dis-lui que tu l'as vu.",2]
+ ["Redescends à voix haute","Quelqu'un que tu as recadré fait bien, maintenant ? Dis-lui que tu l'as vu.",2],
+ ["Personne ne le sait encore","À la prochaine prédiction faite avec aplomb, réponds : « ça, personne ne le sait encore ». Avec le sourire, et sans rien ajouter.",1],
+ ["Qu'est-ce qui te fait dire ça ?","Pose la question à quelqu'un de très sûr. Puis écoute vraiment : il te montre quelque chose, ou il se vexe ?",1],
+ ["Du nouveau ?","Pendant un désaccord, demande-toi en silence : est-ce qu'il y a du nouveau ? S'il n'y en a pas, redis la même phrase, avec les mêmes mots.",2],
+ ["Le désaccord qui reste ouvert","Finis une discussion par : « on ne sera pas d'accord, et ça me va ». Parle d'autre chose, et n'y reviens pas de la journée.",3]
 ];
 
 const RANKS = [[1,"Agneau"],[3,"Jeune bélier"],[6,"Tête dure"],[10,"Bélier"],[15,"Bélier de combat"],[21,"Vieux cornu"],[28,"Chef de troupeau"]];

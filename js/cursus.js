@@ -1,11 +1,13 @@
-// Le cursus : 17 haltes sur un sentier de montagne. « L-xx » = leçon à lire, le reste = exercices.
+// Le cursus : 18 haltes sur un sentier de montagne. « L-xx » = leçon à lire, le reste = exercices.
 // Ne jamais renommer un identifiant d'étape : la progression du joueur est enregistrée dessus.
 const animalPas = k => [`L-${k}`, ...[0, 1, 2, 3, 4].map(i => `${k}-${i}`)], refugePas = k => [`L-${k}`, `${k}-dose`, `${k}-ech`];
 const SENTIER = [
-  { id: "camp", d: "Avant d'affronter qui que ce soit : ce que tes mots font aux gens, et comment savoir à qui tu parles.", ic: "tente", t: "Camp de base", s: "La laine et les cornes", col: "#a8541c", x: 46, y: 582, sait: "Garder tes formes là où elles font du bien, et les enlever là où elles te coûtent.", pas: ["L-b1", "L-b2", "camp-gras", "L-b3", "L-b4", "camp-foi", "L-b5", "camp-dose", "L-b6", "camp-ech"] },
-  { id: "flou", x: 136, y: 598, sait: "Obtenir une date, un chiffre ou un nom de quelqu'un qui tourne autour.", pas: animalPas("flou") },
-  { id: "culpa", x: 226, y: 582, sait: "Dire non à quelqu'un qui a de la peine, sans te justifier et sans te durcir.", pas: animalPas("culpa") },
-  { id: "r1", d: "Ta moitié, ta famille, tes amis. Ils ont droit à tes formes, et aussi à ta franchise.", ic: "coeur", t: "Ceux que tu aimes", s: "Refuge", col: "#b23a48", x: 314, y: 562, sait: "Demander, refuser et reprocher à un proche sans abîmer le lien.", pas: refugePas("r1") },
+  { id: "camp", d: "Avant d'affronter qui que ce soit : ce que tes mots font aux gens, et comment savoir à qui tu parles.", ic: "tente", t: "Camp de base", s: "La laine et les cornes", col: "#a8541c", x: 298, y: 676, sait: "Garder tes formes là où elles font du bien, et les enlever là où elles te coûtent.", pas: ["L-b1", "L-b2", "camp-gras", "L-b3", "L-b4", "camp-foi", "L-b5", "camp-dose", "L-b6", "camp-ech"] },
+  { id: "flou", x: 190, y: 692, sait: "Obtenir une date, un chiffre ou un nom de quelqu'un qui tourne autour.", pas: animalPas("flou") },
+  // libre : ouverte dès le début, sans avoir fini ce qui précède
+  { id: "dogme", libre: 1, x: 82, y: 676, sait: "Garder ton avis et ta décision face à quelqu'un qui a toujours raison, sans chercher à le convaincre.", pas: ["L-d1", "dogme-0", "dogme-sait", "L-d2", "dogme-1", "dogme-2", "dogme-dose", "L-d3", "dogme-vent", "dogme-3", "dogme-ech", "dogme-4"] },
+  { id: "culpa", x: 106, y: 574, sait: "Dire non à quelqu'un qui a de la peine, sans te justifier et sans te durcir.", pas: animalPas("culpa") },
+  { id: "r1", d: "Ta moitié, ta famille, tes amis. Ils ont droit à tes formes, et aussi à ta franchise.", ic: "coeur", t: "Ceux que tu aimes", s: "Refuge", col: "#b23a48", x: 214, y: 566, sait: "Demander, refuser et reprocher à un proche sans abîmer le lien.", pas: refugePas("r1") },
   { id: "sarca", x: 296, y: 464, sait: "Répondre à une pique sans rire jaune et sans piquer plus fort.", pas: animalPas("sarca") },
   { id: "passif", x: 212, y: 484, sait: "Faire sortir un reproche caché, et arrêter de deviner.", pas: animalPas("passif") },
   { id: "r2", d: "Messages, mails, groupes. Là où personne ne voit ton sourire.", ic: "lettre", t: "Par écrit", s: "Refuge", col: "#7a5230", x: 130, y: 468, sait: "Écrire un message clair qui reste chaleureux, et lire ceux des autres sans te faire un film.", pas: refugePas("r2") },

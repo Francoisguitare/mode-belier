@@ -74,11 +74,12 @@ Sous pression, on ne réfléchit pas très bien. La solution est de réfléchir 
 
 Les psychologues Peter Gollwitzer et Paschal Sheeran étudient ces petits plans depuis longtemps. Une synthèse récente a rassemblé plus de six cents tests : préparer un « si… alors… » aide pour de bon à faire ce qu'on avait prévu. L'effet n'est pas énorme. Il est gratuit.
 
-Voici tout ton sentier, en huit lignes.
+Voici tout ton sentier, en neuf lignes.
 
 ::: tableau
 S'il… | Alors je…
 noie le poisson | demande le mot qui manque : « Quel jour ? »
+est sûr d'avoir raison | dis « moi, je vois ça autrement », et ne cherche pas à le convaincre
 me fait culpabiliser | reconnais sa peine, et garde ma décision
 me pique | demande : « Tu veux dire quoi ? »
 dit oui en pensant non | ouvre la porte une fois, puis prends la phrase au mot
@@ -126,7 +127,7 @@ C'est quelqu'un qui te demande : « Ça a été, ta journée ? » Et tu t'entend
 
 Ceux qui t'aiment n'ont pas à payer pour ceux qui te manipulent. Fabrique-toi un sas. Dix minutes de marche. Une chanson en entier dans la voiture. Un ami que tu appelles pour raconter la scène et en rire. N'importe quoi, du moment que ça a un début et une fin, et que tu ne passes pas la porte avant.
 
-L'autre danger est plus lent. Maintenant que tu connais les huit animaux, tu vas les voir partout. C'est normal : quand on apprend un mot nouveau, on l'entend toute la semaine. Ton beau-frère va dire « on verra », et tu vas penser *pieuvre*. Ta mère va soupirer, et tu vas penser *crocodile*. Ils sont peut-être seulement fatigués.
+L'autre danger est plus lent. Maintenant que tu connais les neuf animaux, tu vas les voir partout. C'est normal : quand on apprend un mot nouveau, on l'entend toute la semaine. Ton beau-frère va dire « on verra », et tu vas penser *pieuvre*. Ta mère va soupirer, et tu vas penser *crocodile*. Ils sont peut-être seulement fatigués.
 
 Tout le monde a, un jour ou l'autre, la voix d'un de ces animaux. Toi aussi. On n'est un loup qu'à la répétition. La première fois est toujours offerte.
 

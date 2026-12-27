@@ -2,13 +2,13 @@
 
 Un jeu pour apprendre à tenir bon face à la mauvaise foi, sans devenir agressif, et à garder de la douceur avec ceux qui la méritent.
 
-Neuf adversaires en feutrine, une manœuvre chacun : le flou, la culpabilité, le sarcasme, le passif-agressif, le baratin, l'histoire réécrite, l'intimidation, la diversion, et le loup qui mélange tout. Un dixième personnage, le chien, est de bonne foi : lui, il faut l'écouter.
+Dix adversaires en feutrine, une manœuvre chacun : le flou, la certitude (ceux qui ont toujours raison), la culpabilité, le sarcasme, le passif-agressif, le baratin, l'histoire réécrite, l'intimidation, la diversion, et le loup qui mélange tout. Un onzième personnage, le chien, est de bonne foi : lui, il faut l'écouter.
 
 ## Le cursus
 
-17 haltes, 85 étapes, du camp de base au sommet. Une halte, c'est une leçon à lire, puis des exercices.
+18 haltes, 97 étapes, du camp de base au sommet. Une halte, c'est une leçon à lire, puis des exercices.
 
-- **Leçons** : 24 textes longs, avec des dialogues, des exemples et un quiz.
+- **Leçons** : 27 textes longs, avec des dialogues, des exemples et un quiz.
 - **Lire** : reconnaître la manœuvre.
 - **Riposter** : choisir la réponse ferme, ni molle ni agressive.
 - **Dégraisser** : enlever les excuses et les justifications.
@@ -17,6 +17,8 @@ Neuf adversaires en feutrine, une manœuvre chacun : le flou, la culpabilité, l
 - **Garder ou couper** : trier les mots qui réchauffent et les mots qui affaiblissent.
 - **Bonne foi** : distinguer quelqu'un d'honnête de quelqu'un qui esquive.
 - **Monter et redescendre** : changer de cran pendant la conversation.
+- **Fait, avis ou pari** : ranger une affirmation avant d'y répondre.
+- **Du nouveau ?** : pendant que l'autre insiste, distinguer une vraie raison d'une voix qui monte.
 - **Duel** : tenir jusqu'au bout.
 
 ## Côté technique

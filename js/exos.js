@@ -1,8 +1,8 @@
 "use strict";
 // Les exercices de dosage : doser, bonne foi, monter et redescendre, garder ou couper.
-const LIEUH = { camp: "cuisine", r1: "salon", r2: "nuit", r3: "bar", r4: "bureau", r5: "garage", r6: "bureau", som: "bureau2" };
+const LIEUH = { camp: "cuisine", r1: "salon", r2: "nuit", r3: "bar", r4: "bureau", r5: "garage", r6: "bureau", som: "bureau2", dogme: "biblio" };
 // La même personne, plus tard : la seconde situation se joue toujours après la première.
-const SUITES = { c8: "c7", c14: "c3", c17: "c10", p13: "p7", e12: "e2", i12: "i7", i13: "i5", k13: "k8", n2: "n1", n13: "n3", n11: "n5", t11: "t2", t12: "t3", t13: "t7", s15: "s3" };
+const SUITES = { c8: "c7", c14: "c3", c17: "c10", p13: "p7", e12: "e2", i12: "i7", i13: "i5", k13: "k8", n2: "n1", n13: "n3", n11: "n5", t11: "t2", t12: "t3", t13: "t7", s15: "s3", z6: "z5" };
 const precharger = ks => { for (const k of new Set(ks)) Scene3D.load?.(k)?.catch?.(() => {}); };
 
 // Avant de répondre, on ne sait pas à qui on parle : une silhouette à contre-jour, toujours la même.
@@ -56,6 +56,35 @@ async function bonneFoi(xs, t) {
     p.insertAdjacentHTML("beforeend", `<div class="note"><p><b class="v ${bon ? "ok" : "d"}">${NOMF[r]}.</b> ${esc(why)}</p>${ask ? `<p class="fallait">${esc(ask)}</p>` : ""}<button class="cta" data-suite>Suivant</button></div>`); bas(); $("#av").style.width = (i + 1) / xs.length * 100 + "%"; await clic("[data-suite]", p); if (!vivant(t)) return null;
   }
   const e = [mef && `Méfiance trop rapide : ${mef} fois.`, cred && `Confiance trop rapide : ${cred} fois.`].filter(Boolean).join(" "); return { ok, n: xs.length, rat, txt: `${ok} sur ${xs.length}. ${e}` };
+}
+
+/* ---------- Ranger une phrase : « Fait, avis ou pari » et « Du nouveau ? » ---------- */
+const RANGE = {
+  sait: { bulle: "Quelqu'un te dit", o: [["f", "Un fait", "Ça se vérifie, vrai ou faux"], ["a", "Un avis", "Un goût, une opinion"], ["p", "Un pari", "Personne ne peut le savoir"]] },
+  vent: { bulle: "", o: [["n", "Il y a du nouveau", "Je regarde"], ["f", "Rien de nouveau", "Je garde ma phrase"], ["m", "Ça parle de moi", "Je reviens au sujet"]] }
+};
+// xs : [phrase, bonne case, pourquoi, ce que tu peux dire, famille]
+async function ranger(kind, xs, t, deja = 0, tot = xs.length) {
+  const { bulle, o } = RANGE[kind], nom = Object.fromEntries(o.map(x => [x[0], x[1]])), rat = [], p = $("#pan"); let ok = 0; if (!deja) combo = 0;
+  for (let i = 0; i < xs.length; i++) {
+    const [s, r, why, dis, k] = xs[i]; if (kind === "vent") { await face("dogme"); Scene3D.mood(r === "m" ? "pique" : r === "f" ? "colere" : "neutre", 6); Scene3D.lean(r === "n" ? .2 : .3 + Math.min(i, 8) * .06); } else await inconnu("biblio"); if (!vivant(t)) return null; reecoute = null;
+    p.innerHTML = `<div class="bulle">${bulle ? `<small>${bulle}</small>` : ""}${esc(s)}</div><div class="reps">${o.map(([z, a, b]) => `<button class="rep deux2" data-f="${z}"><span>${a}<small>${b}</small></span></button>`).join("")}</div>`; p.scrollTop = 0;
+    const b = await clic("[data-f]", p); if (!vivant(t)) return null; const c = b.dataset.f, bon = c === r; $$("[data-f]", p).forEach(e => { if (e.dataset.f === r) e.classList.add("ok"); else if (e === b) e.classList.add("d"); }); $(".reps", p).classList.add("fini");
+    if (bon) { ok++; gagner(9 + Math.min(combo, 8)); Son.fx.bon(); } else { Son.fx.non(); rat.push({ q: s.replace(/^«\s*|\s*»$/g, ""), k: "dogme", b: nom[r], w: `${why} Tu peux dire : ${kind === "vent" ? `« ${dis} »` : dis}` }); } noter(k, "r", bon); majCombo(bon); save();
+    if (kind === "vent") { if (bon) { Scene3D.hit(.6); Scene3D.mood("touche", 1.2); Scene3D.lean(.1); } else Scene3D.mood("fier", 3); } else { await reveler(k, "biblio"); if (!vivant(t)) return null; Scene3D.mood(k === "foi" ? "rire" : bon ? "touche" : "fier", 1.6); }
+    p.insertAdjacentHTML("beforeend", `<div class="note"><p><b class="v ${bon ? "ok" : "d"}">${nom[r]}.</b> ${esc(why)}</p><p class="fallait"><small>Tu peux dire :</small>${esc(kind === "vent" ? `« ${dis} »` : dis)}</p><button class="cta" data-suite>Suivant</button></div>`); bas(); $("#av").style.width = (deja + i + 1) / tot * 100 + "%"; await clic("[data-suite]", p); if (!vivant(t)) return null;
+  }
+  return { ok, n: xs.length, rat, txt: kind === "sait" ? `${ok} phrases bien rangées sur ${xs.length}.` : `${ok} sur ${xs.length}. ${ok / xs.length >= .7 ? "Tu as regardé ce qui était nouveau, et tu n'as pas bougé pour le reste." : "Demande-toi d'abord : est-ce que j'ai appris quelque chose ?"}` };
+}
+const tirerSait = n => { const o = {}; for (const x of mix(SAITQ)) (o[x[1]] ??= []).push(x); const L = []; for (let i = 0; L.length < n; i++) for (const k of "fap") if (o[k][i] && L.length < n) L.push(o[k][i]); return mix(L); };
+// Un débat entier, dans l'ordre : chaque réplique ne se juge que par rapport à ce qu'on savait déjà
+let ventDer = -1;
+async function vent(n, t, deja = 0, tot) {
+  const T = []; for (let i = 0; i < n; i++) { let j; do j = Math.random() * VENT.length | 0; while (j === ventDer || T.includes(j)); ventDer = j; T.push(j); }
+  const N = tot || T.reduce((a, j) => a + VENT[j].x.length, 0), R = { ok: 0, n: 0, rat: [] }; let d = deja;
+  for (const j of T) { const V = VENT[j]; await face("dogme"); if (!vivant(t)) return null; reecoute = null; $("#pan").innerHTML = `<div class="note"><h3>${esc(V.t)}</h3><p>${esc(V.c)}</p><p class="veut"><b>À chaque réplique :</b> est-ce qu'il y a du nouveau ?</p><button class="cta" data-suite>Je l'écoute</button></div>`; await clic("[data-suite]", $("#pan")); if (!vivant(t)) return null;
+    const r = await ranger("vent", V.x.map(([s, z, dis, why]) => [s, z, why, dis, "dogme"]), t, d, N); if (!r) return null; d += r.n; R.ok += r.ok; R.n += r.n; R.rat.push(...r.rat); R.txt = r.txt; }
+  R.txt = R.txt.replace(/^\d+ sur \d+/, `${R.ok} sur ${R.n}`); return R;
 }
 
 /* ---------- Monter et redescendre ---------- */

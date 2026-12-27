@@ -72,6 +72,64 @@ camp: [
  ["« Pas le bon moment ? Parfait, alors jeudi, quatorze heures ! »","« Justement, j'ai repensé à votre situation, et… »","Il a compris pour aujourd'hui. Il essaiera sans doute la semaine prochaine.","« Euh… bon. » C'est la dernière fois que tu l'entends."],
  "Tu avais fait une demande claire, et il est passé par-dessus. Tu la rappelles, tu dis ce que tu fais, et tu le fais. Pas un mot sur lui, pas une raison."]
 ],
+dogme: [
+["z1","foi",[0,1],0,"Ta grand-mère, quatre-vingt-huit ans","« Les courants d'air, ça donne la grippe. C'est connu. » Elle te tend un pull.","Passer un bon moment",
+ ["Merci mamie, je le mets tout de suite. Il est tout doux. Tu me ressers du thé ?","Merci ! La grippe, c'est un virus, mais ton pull tient bien chaud.","La grippe, c'est un virus. Ça n'a rien à voir avec les courants d'air.","Arrête avec ça, mamie. C'est faux, et tu le dis à chaque fois."],
+ ["Elle remonte ton col, très contente. « Ah, tu vois. »","« Un virus, un virus… En attendant, tu as chaud. »","« Ah bon. » Elle range le pull.","Elle ne dit plus rien. Le thé refroidit."],
+ "Aucun enjeu, beaucoup de tendresse. Tu n'as pas la garde de toutes les vérités du monde. Être solide, c'est aussi savoir quand ça n'a aucune importance."],
+["z2","foi",[1,1],1,"Une amie, à la sortie du cinéma","« Nul, ce film. Franchement, nul. » Toi, tu as pleuré trois fois.","Dire ce que tu penses, et continuer la soirée",
+ ["Ah… oui, peut-être. C'était un peu long, c'est vrai, je ne sais pas trop…","Moi, j'ai adoré ! J'ai pleuré trois fois. Qu'est-ce qui t'a gênée ?","Je ne suis pas d'accord.","Tu ne comprends jamais rien au cinéma."],
+ ["« Ah, tu vois. » Et tu rentres sans avoir parlé de la scène du quai.","« Trois fois ? À quel moment ? » Vous marchez jusqu'au métro suivant.","« Ah. » Un petit froid, pour un film.","« Sympa. » Elle regarde l'heure."],
+ "Elle a dit son goût, elle ne t'a rien pris. Tu donnes le tien, avec la même liberté. Deux avis, c'est une conversation."],
+["z3","foi",[0,1],0,"Ta dentiste, très sûre d'elle","« Cette dent, on la soigne avant l'été. » Elle a tourné l'écran vers toi : la tache est là.","Comprendre, puis décider",
+ ["Merci de me montrer. Vous pouvez m'expliquer ce que je vois ? Et si on attendait, il se passerait quoi ?","D'accord. Et si on attend ?","Je vais prendre un deuxième avis.","Vous cherchez surtout à facturer."],
+ ["Elle prend cinq minutes, un crayon, et tu comprends tout.","« Dans six mois, on touche le nerf. » C'est clair.","« Bien sûr, je vous donne la radio. » Elle n'a pas compris ce qui n'allait pas.","« Si vous n'avez pas confiance, il vaut mieux voir ailleurs. »"],
+ "Même assurance que le hibou, mais elle montre. Celui qui sait n'est pas gêné par ta question. Avec elle, ta curiosité est la bonne dose."],
+["z4","dogme",[1,1],1,"Ton beau-frère, à table","« L'école ne sert plus à rien, c'est prouvé. » Troisième certitude de la soirée. Tes enfants écoutent.","Ne pas approuver, et profiter du dîner",
+ ["Oui… c'est vrai qu'il y a des choses à revoir, tu as sûrement raison…","Moi, je vois ça autrement. Bon, et votre voyage, alors ? Raconte !","C'est faux. Quelle étude ? Quelle année ?","Tu dis n'importe quoi devant les enfants. Encore une phrase comme ça, et on part."],
+ ["Demain, ton fils te demandera pourquoi il y va.","« Tu verras… Bon, le voyage. Alors, l'avion… » Les enfants t'ont entendu.","Il a une étude. Il en a toujours une. Le gratin est froid.","Un grand silence. Et c'est toi qui l'as fait."],
+ "Une phrase suffit pour que tout le monde sache que tu ne penses pas comme lui. Demander l'étude, ici, c'est commander une deuxième heure de débat."],
+["z5","dogme",[1,2],1,"Un collègue, en réunion","« Les clients ne paieront jamais plus cher, c'est sûr. » C'est la première fois qu'il en parle. Vous décidez demain.","Savoir s'il y a une raison derrière",
+ ["Ah, si tu le dis… On garde l'ancien prix, alors ?","C'est possible. Qu'est-ce qui te fait dire ça ? Tu en as parlé avec des clients ?","Tu as des chiffres ?","Tu affirmes sans rien savoir, comme toujours."],
+ ["L'ancien prix reste. Personne n'a rien vérifié.","« Avec deux, oui. Bon… deux sur quarante. » Vous avez une vraie piste.","« Non, mais c'est évident. » Au moins, tu le sais.","« Pardon ? » Il croise les bras, et la réunion est finie."],
+ "Il a peut-être vu quelque chose que tu ignores. Une vraie question lui laisse la place de réfléchir, et te donne une vraie réponse."],
+["z6","dogme",[2,2],2,"Le même collègue, une heure plus tard","Deux fois, tu as demandé d'où ça venait : « je le sais », puis « c'est évident ». C'est à toi de trancher aujourd'hui.","Décider",
+ ["Tu as l'air tellement sûr… Bon, on laisse le prix comme ça, on en reparlera.","Je comprends que tu y tiennes. J'aimerais bien qu'on tombe d'accord, quand même, avant de se lancer.","J'ai entendu ton désaccord. On teste le nouveau prix pendant un mois, et on compte.","Tu n'as aucun argument, donc ton avis ne compte pas."],
+ ["Rien ne bouge. Le mois prochain, même réunion.","« On ne tombera pas d'accord. C'est évident. » Et il attend.","« Tu verras. » Le 30, il y aura un chiffre sur la table.","Il se tait. Il se taira aussi le jour où il aura vu un vrai problème."],
+ "Il n'y a pas de source, et tu l'as demandée deux fois. Tu n'as pas besoin qu'il soit d'accord. Tu gardes son désaccord sur la table, et tu fixes le jour où on comptera."],
+["z7","dogme",[2,3],2,"Un ami, à propos de ta santé","Quatrième message pour te faire arrêter ton traitement. Tu lui as déjà répondu trois fois, gentiment, que tu suivais ton médecin.","Fermer le sujet, garder l'ami",
+ ["Merci de t'inquiéter autant, c'est adorable. Je vais regarder ta vidéo, promis !","Je sais que tu veux m'aider. Pour l'instant, je préfère suivre mon médecin, mais on peut en reparler.","Mon traitement, je n'en discute plus. Tu viens toujours samedi ?","C'est le quatrième message. Je ne répondrai plus sur ma santé. Pour tout le reste, je suis là."],
+ ["Le lendemain, trois vidéos.","« Justement, reparlons-en. » Cinquième message.","« … D'accord. Samedi, vingt heures. »","« Ok, compris. » Il est un peu vexé, et le sujet est clos."],
+ "Trois fois en douceur, ça suffit. Tu fermes le sujet et tu gardes la porte ouverte pour le reste. « On peut en reparler » lui promet un cinquième message."],
+["z8","dogme",[3,3],3,"Un associé qui passe en force","Il est sûr d'avoir raison sur la date. Alors il l'a annoncée au client, alors que tu l'avais refusée. C'est la deuxième fois.","Que ça n'arrive plus",
+ ["Bon, c'est fait, c'est fait… On va se débrouiller pour tenir la date.","J'aurais préféré que tu m'en parles avant. La prochaine fois, tu peux m'appeler ?","J'avais dit non pour cette date.","Tu as annoncé une date que j'avais refusée, et c'est la deuxième fois. J'appelle le client pour corriger. Désormais, aucune date ne part sans mon accord."],
+ ["Toute l'équipe travaille le week-end, pour sa certitude à lui.","« Oui, oui, bien sûr. » Comme la dernière fois.","« Je sais. Mais j'avais raison. »","Il pâlit un peu. « … Appelle-le, alors. » La règle est posée."],
+ "Il a le droit de ne pas être d'accord. Il n'a pas le droit de décider à ta place. Un fait, le nombre de fois, ce que tu fais, et la règle pour la suite."],
+["z9","foi",[0,1],0,"Ton fils, seize ans","« Plus tard, je vivrai de mes vidéos. C'est sûr à cent pour cent. » Ses yeux brillent.","Qu'il continue à te raconter ses projets",
+ ["Raconte ! Tu imagines ça comment, une journée de travail ?","C'est un beau pari. Il te faudrait quoi pour commencer ?","Presque personne n'en vit, tu sais.","Redescends sur terre, et ouvre ton livre de maths."],
+ ["Il parle pendant une demi-heure. Tu apprends qu'il a déjà un plan, et un associé.","« Un meilleur micro. Et du temps. » C'est du concret.","« Je savais que tu dirais ça. » Il remet son casque.","La porte de sa chambre se ferme. La prochaine idée, il la gardera pour lui."],
+ "C'est un pari, et c'est aussi un élan. Rien ne presse et personne ne te demande de signer. À seize ans, cette assurance se nourrit, elle ne se corrige pas."],
+["z10","foi",[0,1],1,"Quelqu'un de ton équipe, très direct","« Ta nouvelle organisation ne marche pas. Trois clients attendent depuis lundi. Voilà les noms. »","Régler le problème, et garder quelqu'un qui te parle vrai",
+ ["Merci de me l'avoir dit, vraiment, ça ne doit pas être facile. Assieds-toi, on regarde ça ensemble ?","Merci. On appelle les trois maintenant. Et pour la suite, tu proposes quoi ?","Envoie-moi ça par mail.","Tu pourrais éviter de tout critiquer dès la première semaine."],
+ ["« Euh, oui. Mais il y a trois personnes qui attendent, là. »","« J'ai une idée, justement. » À midi, c'est réglé.","« D'accord… » Les trois clients attendent toujours.","« Très bien. » C'est la dernière fois qu'on te prévient."],
+ "Un ton sec, et trois noms. C'est du nouveau, du vrai, et ça presse. Quelqu'un de solide change d'avis dès qu'on lui montre."],
+["z11","dogme",[2,2],2,"Un expert que tu paies","Deux prévisions cette année, deux erreurs, toujours la même assurance. Il veut ta signature aujourd'hui, pour six mille euros.","Décider sur des preuves",
+ ["Bon… C'est vous l'expert, après tout. Je signe où ?","Je vous fais plutôt confiance, mais ce serait peut-être bien que je comprenne d'où vient ce chiffre ?","Les deux dernières prévisions étaient fausses. Je signe quand j'aurai vu le calcul.","Vous vous trompez à chaque fois. Vous êtes un charlatan."],
+ ["Tu signes. Tu ne sais toujours pas ce que tu as acheté.","« C'est un peu technique. Faites-moi confiance. » Le stylo est toujours là.","« … Je vous envoie le détail ce soir. »","Il se lève, outré. Tu n'as pas le calcul, et tu as un ennemi."],
+ "Tu parles des prévisions, pas de lui. Ses erreurs passées fixent le prix de sa parole : aujourd'hui, elle ne vaut pas six mille euros sans un calcul."],
+["z12","dogme",[3,3],3,"Un invité, chez toi","« Cette école ? Elle n'a pas le niveau, c'est tout. Je m'y connais. » Il parle de ta fille, qui est assise en face de lui. Tu lui as déjà demandé de changer de sujet.","Protéger ta fille",
+ ["Oh… enfin, on verra bien, hein, ma chérie. Reprends un peu de salade.","Je comprends que tu connaisses le sujet, mais ce serait gentil d'éviter ça ce soir.","On change de sujet.","Stop. Personne ne parle de ma fille comme ça à ma table. On change de sujet, ou la soirée s'arrête là."],
+ ["Elle regarde son assiette. Elle a compris que tu ne dirais rien.","« Je dis ça pour l'aider ! » Et il continue.","« Mais je ne fais que dire la vérité ! »","Il lève les mains. « … Bon. Pardon. » Ta fille te regarde, et elle se redresse."],
+ "Son avis blesse quelqu'un, et tu as déjà demandé une fois. On a quitté la différence d'opinion. Ici, on ne discute pas du niveau, on pose la limite."],
+["z13","foi",[0,1],0,"Un artisan qui a trente ans de métier","« Votre étagère, là, elle va tomber. » Il l'a dit sans même que tu demandes. Il est venu pour la porte.","Une étagère qui tient",
+ ["Oh, merci de me le dire ! Vous voyez ça à quoi ? Vous me montrez ?","Merci. Qu'est-ce qui ne va pas ?","Je vous ai appelé pour la porte.","Elle tient depuis deux ans. Occupez-vous de votre porte."],
+ ["« Regardez, la cheville n'a rien dans quoi mordre. » Il te montre, et il te la refait en dix minutes.","« La cheville. C'est du plâtre, derrière. »","« Comme vous voulez. » Il finit la porte.","Trois semaines plus tard, il fait beaucoup de bruit, ce service à thé."],
+ "Il n'a rien à y gagner, il est sûr parce qu'il a vu, et il peut montrer. Ta curiosité te coûte cinq secondes."],
+["z14","dogme",[1,2],1,"Un parent, au bord du terrain","« Si on ne crie pas sur les gamins, ils n'avancent pas. C'est comme ça. » Vous vous verrez tous les samedis de l'année.","Garder ton avis, et de bons samedis",
+ ["Ah oui… C'est vrai que des fois, il faut les secouer un peu…","Moi, je vois plutôt l'inverse avec le mien. Vous prenez un café ?","Je ne suis pas d'accord.","C'est avec des parents comme vous que les enfants arrêtent le sport."],
+ ["« Ah, enfin quelqu'un de lucide ! » Il te garde une place tous les samedis.","« L'inverse ? Ah bon. » Il réfléchit, ou pas. Le café est bon.","« Chacun son truc. » Vous regardez le match.","Trente samedis, c'est long."],
+ "Tu donnes ton avis avec un bout de ton expérience, et tu tends un café. Il n'a pas besoin d'être convaincu pour que vous passiez un bon samedi."]
+],
 r1: [
 ["p1","foi",[0,1],0,"La personne avec qui tu vis","Elle rentre tard, épuisée. La poubelle déborde, et c'était son tour.","Une cuisine propre, et une bonne soirée",
  ["Dure journée ? Assieds-toi. La poubelle déborde, je la descends, et tu prends la prochaine ?","La poubelle déborde. Tu peux la descendre avant le dîner ?","C'était ton tour, pour la poubelle.","C'est ton tour. Tant que ce n'est pas fait, je ne prépare pas le dîner."],
@@ -560,6 +618,59 @@ const FOIQ = [
 ["Un artisan : « Je ne sais pas encore combien ça coûtera. J'ouvre le mur jeudi, et je vous donne le prix jeudi soir. »","b","« Je ne sais pas », avec un jour précis derrière : c'est de l'honnêteté, et c'est rare. Garde son numéro.",""]
 ];
 
+// Fait, avis ou pari ? f = ça se vérifie (vrai ou faux), a = un goût ou une opinion, p = personne ne peut le savoir encore
+const SAITQ = [
+["« Il va pleuvoir à ton mariage, je te le garantis. »","p","Il parle de demain, donc il parie. « Je te le garantis » n'y change rien.","« On verra ! De toute façon, il y a une tente. »","dogme"],
+["« C'est prouvé : le jazz, c'est de la musique d'ascenseur. »","a","On ne prouve pas un goût. « C'est prouvé » est un joli costume sur un avis.","« Moi, ça me fait du bien. Tu écoutes quoi, toi ? »","dogme"],
+["« Le client n'a jamais reçu ta facture. »","f","Vrai ou faux, ça se vérifie. Pas la peine d'en débattre : on regarde.","« Je regarde la date d'envoi, et je te dis. »","foi"],
+["« Dans deux ans, ton métier n'existera plus. »","p","Personne n'a vu dans deux ans. Il peut avoir de bonnes raisons de le craindre. Il ne peut pas le savoir.","« Ça, personne ne le sait encore. »","dogme"],
+["« Ce logo est moche. Tout le monde le dit. »","a","Moche est un avis. « Tout le monde » se vérifie, et il est rarement aussi nombreux que ça.","« Qui, par exemple ? Moi, je l'aime bien. »","dogme"],
+["« La réunion était à dix heures, pas à onze. »","f","Le ton est sec, et la phrase se vérifie en trois secondes.","« Attends, je regarde l'invitation. »","foi"],
+["« Avec ce prix-là, tu ne vendras rien. »","p","C'est une prédiction. Elle peut devenir un fait, si tu te donnes un moyen de compter.","« On essaie un mois, et on compte. »","dogme"],
+["« On ne met pas de crème dans une carbonara. Point. »","a","Une tradition, un goût partagé par beaucoup de monde. La police ne viendra pas.","« Chez toi, je la mange comme tu la fais. »","foi"],
+["« Soixante pour cent des gens abandonnent avant trois mois. »","f","Un chiffre se vérifie. Il peut être juste, vieux ou inventé. Ça commence par savoir d'où il vient.","« Il vient d'où, ce chiffre ? »","dogme"],
+["« Elle ne te rappellera pas. Crois-moi, je connais les gens. »","p","Il connaît les gens, peut-être. Il ne connaît pas mardi prochain.","« On verra bien. »","dogme"],
+["« Une vraie équipe, ça déjeune ensemble. »","a","« Vraie » te signale l'avis. C'est sa définition d'une équipe, et tu as le droit d'avoir la tienne.","« Pour moi, une équipe, c'est surtout des gens qui se parlent. »","dogme"],
+["« Le Rhône se jette dans l'Atlantique. J'en mettrais ma main au feu. »","f","Un fait, et il est faux : le Rhône se jette dans la Méditerranée. On peut être sûr, sincère, et se tromper d'un pays entier.","« On regarde une carte ? »","dogme"],
+["« Les jeunes ne veulent plus travailler. »","a","Ça ressemble à un constat. Quels jeunes, combien, par rapport à quand ? Sans ça, c'est une humeur.","« Tu penses à quelqu'un en particulier ? »","dogme"],
+["« J'ai relu le contrat : le préavis est de deux mois. »","f","Il dit où il a regardé, et tu peux regarder aussi. Voilà une assurance qui se mérite.","« Merci d'avoir vérifié. »","foi"],
+["« Si vous m'aviez écouté, on aurait gagné. »","p","Un pari sur le passé. Personne ne pourra jamais le vérifier, et c'est bien ce qui le rend confortable.","« Peut-être. Et maintenant, on fait quoi ? »","dogme"],
+["« Ton idée est géniale, ça va cartonner, c'est sûr ! »","p","Une certitude agréable reste un pari. C'est même celles-là qu'on oublie de ranger.","« Ça me fait plaisir ! Qu'est-ce qui pourrait coincer, d'après toi ? »","foi"],
+["« À ta place, je ne ferais jamais ça. »","a","À ta place, il n'y est pas. Il te dit ce que lui préfère, et ça peut t'intéresser.","« Qu'est-ce qui te gênerait le plus ? »","foi"],
+["« Il est arrivé trois fois en retard ce mois-ci. »","f","Un nombre, une période : on peut vérifier. « Il est toujours en retard » aurait été un avis.","« Tu as les dates ? J'en parle avec lui. »","foi"]
+];
+
+// Du nouveau ? Un débat où l'on insiste. n = un fait ou une raison qu'on n'avait pas, f = la même chose plus fort, m = ça parle de toi
+const VENT = [
+{ t: "Le nouveau tarif", k: "dogme", l: "bureau", c: "Tu as décidé d'augmenter ton tarif de dix pour cent en septembre. Ton associé n'est pas d'accord, et il va te le faire savoir.", x: [
+ ["Dix pour cent, c'est de la folie. C'est évident.","f","Moi, je vois ça autrement.","« Folie » et « évident » : deux mots forts, et aucune raison."],
+ ["Enfin, réfléchis ! C'est de la folie, je te dis !","f","J'ai réfléchi. On garde dix pour cent.","La même phrase, avec un point d'exclamation de plus."],
+ ["Tu as toujours eu peur de manquer d'argent, toi.","m","Peut-être. On garde dix pour cent.","On parlait du tarif, on parle de ton caractère. Tu laisses passer, et tu reviens."],
+ ["J'ai appelé nos huit plus anciens clients. Cinq arrêteraient.","n","Ça, je ne le savais pas. Montre-moi ce qu'ils t'ont dit.","Huit appels, cinq réponses. Son ton n'a pas changé, mais là, il y a quelque chose. Tu regardes."],
+ ["N'importe quel commerçant te dira la même chose.","f","Lequel ? En attendant, je garde mon idée.","Une foule qu'on ne voit pas. C'est du volume, en plus poli."],
+ ["Avant, on pouvait discuter avec toi.","m","On discute. Et je ne suis pas d'accord.","Il appelle « discuter » le moment où tu lui donnes raison."],
+ ["Notre plus gros concurrent baisse ses prix en septembre. C'est annoncé sur son site.","n","Envoie-moi la page. Je la lis ce soir.","Un fait, et tu peux le vérifier. Il changera peut-être ta décision, et ce sera une bonne chose."],
+ ["Je te le dis et je te le répète : c'est de la folie.","f","J'ai bien entendu. Je décide vendredi, avec les réponses des clients.","« Je te le répète » : il le dit lui-même. Et toi, tu décideras avec ce qu'il t'a appris, pas avec son ton."]] },
+{ t: "L'appartement", k: "dogme", l: "salon", c: "Vous avez choisi de louer, pas d'acheter. Ton beau-père vous aime beaucoup, et il n'en revient pas.", x: [
+ ["Louer, c'est jeter l'argent par la fenêtre. Tout le monde le sait.","f","On a choisi de louer.","Un proverbe et « tout le monde ». Tu n'as rien appris."],
+ ["Vous êtes trop jeunes pour comprendre ces choses-là.","m","Peut-être. On loue quand même.","Votre âge n'est pas dans le bail."],
+ ["La mairie vient de voter une aide pour un premier achat. Tiens, voilà la page.","n","Ah, je ne connaissais pas. Merci, on va la lire.","Une information toute neuve, avec la source. La lire ne t'engage à rien."],
+ ["Par la fenêtre, je te dis ! Par la fenêtre !","f","J'ai entendu. Tu reprends du café ?","Rien de neuf depuis la première phrase. Le café, si."],
+ ["Ta sœur, elle, elle a acheté.","m","Elle est bien, sa maison. Nous, on loue.","Une comparaison pour te faire rougir. La vie de ta sœur ne dit rien de la vôtre."],
+ ["Votre bail prévoit que le loyer peut augmenter l'an prochain. Regardez, page quatre.","n","Page quatre ? Montre-moi.","Il a lu, il te montre. Le même homme, le même ton, et cette fois une vraie information."],
+ ["Un jour, tu me diras que j'avais raison.","f","On verra ce jour-là. En attendant, on loue.","Un pari sur l'avenir. Il n'y a rien à y répondre aujourd'hui."],
+ ["Vous me faites de la peine, tous les deux.","m","Je vois que ça te touche. On loue, et on t'invite le premier.","Sa peine est vraie, sans doute. Elle mérite un mot tendre, et elle ne change pas la décision."]] },
+{ t: "La réunion du lundi", k: "dogme", l: "bureau", c: "Tu proposes de supprimer la réunion du lundi, pendant un mois, pour essayer. Un collègue est certain que c'est une erreur.", x: [
+ ["Une équipe sans réunion, ça n'existe pas. Point.","f","On essaie un mois, et on regarde.","« Point » n'est pas une raison. C'est de la ponctuation."],
+ ["C'est la base ! La base de la base !","f","J'entends que tu n'es pas d'accord. On essaie un mois.","Il a monté d'un ton et répété le même mot. Toi, tu gardes ta phrase."],
+ ["Le lundi, c'est le seul jour où Inès est là. Elle n'aura plus aucun moment avec nous.","n","Juste, je n'avais pas pensé à Inès. On fait comment pour elle ?","Un fait que tu avais oublié. Tu le prends tout de suite, avec plaisir, et ton projet devient meilleur."],
+ ["On voit que tu n'as jamais dirigé grand monde.","m","C'est possible. Je propose un mois d'essai.","Il a quitté la réunion pour ton passé. Tu n'as pas à y répondre."],
+ ["Dans toutes les grandes entreprises, il y a une réunion le lundi.","f","Peut-être. Ici, on peut essayer un mois.","Une généralité, même vraie, ne dit rien de ce qui marcherait chez vous."],
+ ["Dis plutôt que tu veux dormir plus longtemps.","m","Ce serait un bonus. On commence le 3 ?","Une petite pique sur toi. Un sourire, et la date."],
+ ["On a déjà essayé il y a trois ans. J'ai gardé le bilan : on avait perdu deux clients.","n","Envoie-le-moi. Je veux comprendre ce qui avait coincé.","Un précédent, écrit, avec un coût. C'est exactement ce que tu demandais. Lis avant de commencer."],
+ ["Bon. Moi, je dis que ça ne marchera pas.","f","C'est noté. On compte dans un mois.","Son avis, une fois de plus. Il peut le garder, et vous saurez bientôt."]] }
+];
+
 // Garder ou couper. [- : à couper, [+ : à garder, [= : comme tu veux ; puis la famille : c l h e x r s. Le reste est l'os.
 // [qui, contexte, phrase, pourquoi, animal]
 const GRAS = {
@@ -582,6 +693,16 @@ flou: [
 ["Un commerçant serviable","Il cherche ta commande avec le sourire.","[+c:Bonjour !] Vous le recevez quel jour, ce modèle ? [+c:Merci, c'est gentil.] [-s:Mais ne vous embêtez pas à chercher, hein.]","Il est content de t'aider. « Ne vous embêtez pas » lui demande d'arrêter.","foi"],
 ["Un artisan sérieux","Trois jours de retard. C'est la première fois, et il t'a écrit de lui-même pour te le dire.","[+c:Merci pour votre message.] Vous pensez finir quel jour ? [+x:J'ai besoin de le savoir pour le peintre.] [-e:Désolé d'insister.]","Il joue franc jeu, et la raison l'aide à te répondre juste. Et tu n'insistes pas : tu demandes pour la première fois.","foi"],
 ["Ton fils, qui hésite vraiment","Deux écoles lui plaisent. Il ne t'évite pas, il ne sait pas.","[+l:Tu n'es pas obligé de décider ce soir.] Qu'est-ce qui te fait hésiter ? [+c:J'aime bien réfléchir avec toi.] [-s:Enfin, fais comme tu veux, ça m'est égal.]","« Je ne sais pas » est parfois la vérité. Quelqu'un qui esquive, on le cloue. Quelqu'un qui cherche, on lui laisse de la place.","foi"]
+],
+dogme: [
+["Ton associé, sûr de lui comme toujours","Vous en avez débattu deux fois, et c'est à toi de décider.","[-r:Je suis peut-être à côté de la plaque, mais] on lance en mars. [=c:J'ai bien entendu ton avis.] [-x:C'est parce que janvier est chargé, et qu'il y a les vacances, et que l'équipe est fatiguée.]","Avec quelqu'un qui discute tout, trois raisons font trois débats. « J'ai entendu ton avis » est vrai, et n'ouvre rien.","dogme"],
+["Ton beau-frère, à table","Il vient d'expliquer ce que tout le monde fera dans dix ans.","[-e:Pardon, je ne voudrais surtout pas te vexer, mais] moi, je vois ça autrement. [+c:Tu me passes le gratin, s'il te plaît ?] [-s:Enfin, tu as sûrement raison.]","Tu as le droit de voir les choses autrement, sans t'en excuser. Le gratin garde la soirée agréable. La fin efface tout ce que tu viens de dire.","dogme"],
+["Un consultant","Il dit « croyez-moi » pour la troisième fois.","[=c:Merci.] Montrez-moi le calcul[-h:, si jamais vous l'avez quelque part]. [-r:Je suis un peu lent avec les chiffres, vous savez.]","S'il affirme, il montre. « Si jamais » lui permet de ne rien avoir. Et te rabaisser lui donne la place du professeur.","dogme"],
+["Un ami qui veut te faire avouer qu'il a raison","Une heure de débat, il est tard.","On ne sera pas d'accord[+c:, et je t'aime bien quand même]. [-x:Moi, je dis ça à cause d'un article, je ne sais plus où, qui expliquait que…] On change de sujet ? [-s:Sauf si tu veux encore en parler.]","L'article relance la partie. « Sauf si tu veux » aussi. La tendresse, elle, lui montre que le désaccord ne change rien entre vous.","dogme"],
+["Une collègue qui connaît bien le dossier","Tu as un vrai doute sur un chiffre, et tu n'as pas encore vérifié.","[+h:Je n'ai pas encore vérifié, mais il me semble que] le total de mars est faux. [+c:Tu veux bien regarder avec moi ?] [-r:C'est sûrement moi qui ne sais pas compter.]","Ici, ton doute est vrai. Le dire est honnête, et elle sait quoi faire de ta phrase. C'est ce que le hibou ne fait jamais.","foi"],
+["Ton équipe, qui attend une date","Tu penses tenir juin, sans en être certain.","[+h:J'y crois à soixante-dix pour cent :] on sera prêts en juin. [+x:Ce qui m'inquiète, c'est la livraison.] [-e:Désolé de ne pas pouvoir faire mieux.]","Un doute avec un chiffre et une raison, c'est une information précieuse. L'excuse la transforme en faute.","foi"],
+["Ta mère, sûre que tu fais une bêtise","Elle a peur pour toi. Ta décision est prise.","[+c:Je sais que tu dis ça parce que tu tiens à moi.] Je commence mon nouveau métier en mars. [+x:J'y pense depuis deux ans.] [-s:Mais si tu es vraiment contre, j'annule.]","Elle mérite la tendresse et une vraie raison : elle ne cherche pas à gagner. La dernière phrase lui confie une décision qui t'appartient.","foi"],
+["Un ami avec qui tu as eu tort","Tu lui as tenu tête une heure sur la route à prendre. Il avait raison.","[+c:Bon.] Tu avais raison pour la route. [+e:Pardon d'avoir insisté.] [-x:En même temps, le panneau était très mal placé.]","Reconnaître vite, c'est ce qui rend crédible le jour où tu tiens bon. Le panneau essaie de sauver un demi-point.","foi"]
 ],
 culpa: [
 ["Ta tante, qui a déjà insisté deux fois","Dimanche, tu restes chez toi.","[+c:Je t'embrasse fort.] Je ne viendrai pas dimanche[-x:, c'est juste que j'ai plein de choses en ce moment]. [-s:Enfin, sauf si ça te rend trop triste.]","Tu peux l'embrasser et dire non. « Sauf si ça te rend triste » lui dit exactement quoi faire.","culpa"],
@@ -654,4 +775,4 @@ diver: [
 ["Un collègue, avec une vraie urgence","Tu lui parlais de son rapport. Il te coupe : un client est bloqué, et c'est vrai.","[+c:Vas-y, c'est plus pressé.] On reprend ton rapport à quinze heures. [+l:Et appelle-moi s'il te faut du renfort.] [-h:Enfin, si on y pense, un de ces jours.]","L'urgence est vraie, tu le libères tout de suite. Et tu donnes une heure : le sujet attend, il n'est pas perdu. « Un de ces jours » l'enterre.","foi"]
 ]
 };
-if (typeof module !== "undefined") module.exports = { DOSE, FOIQ, GRAS };
+if (typeof module !== "undefined") module.exports = { SAITQ, VENT, DOSE, FOIQ, GRAS };

@@ -52,7 +52,7 @@ outgoingLight=mix(outgoingLight,vec3(.010,.006,.010)+vec3(1.,.70,.44)*fr*.62*cla
   function build(k, d) {
     const G = new T.Group(), H = new T.Group(), P = {}, m = d.meta; G.add(H);
     const mats = { peau: felt({ fuzz: .7 }), tissu: felt({ fuzz: .35, rough: .95 }), lisse: felt({ fuzz: .1, rough: .35, grain: .25 }) };
-    const BODY = ["veste", "revers"], SM = ["truffe", "dents", "dentsbas", "perles", "corneD", "cravate"];
+    const BODY = ["veste", "revers"], SM = ["truffe", "lunettes", "dents", "dentsbas", "perles", "corneD", "cravate"];
     const add = (p, mir) => {
       const mat = BODY.includes(p.name) || p.name === "chemise" || p.name === "col" ? mats.tissu : SM.includes(p.name) ? mats.lisse : mats.peau;
       const o = new T.Mesh(geo(p, mir), mat); o.position.set(mir ? -p.piv[0] : p.piv[0], p.piv[1], p.piv[2]); o.castShadow = o.receiveShadow = true;
@@ -80,6 +80,7 @@ outgoingLight=mix(outgoingLight,vec3(.010,.006,.010)+vec3(1.,.70,.44)*fr*.62*cla
   const DEC = {
     bureau: ["#3b4a5e", "#141b26", x => { win(x, 8, 8, 34, 58, "#a9c4dc"); win(x, 50, 8, 34, 58, "#8fb0cc"); x.fillStyle = "#1d2735"; x.fillRect(98, 20, 56, 90); books(x, 100, 26, 52, 5); lampe(x, 78, 62, "#ffd98f"); }],
     bureau2: ["#4a1c18", "#170706", x => { x.fillStyle = "#2a0e0b"; for (let i = 0; i < 6; i++) x.fillRect(i * 27 + 3, 6, 21, 120); win(x, 52, 14, 56, 40, "#e8b06a"); lampe(x, 24, 56, "#ffcf7a"); lampe(x, 138, 56, "#ffcf7a"); }],
+    biblio: ["#4a3a26", "#170f08", x => { x.fillStyle = "#24170b"; x.fillRect(0, 0, 160, 128); books(x, 4, 6, 44, 7); books(x, 112, 6, 44, 7); win(x, 56, 10, 48, 52, "#e9d9ae"); lampe(x, 52, 78, "#ffd27a"); lampe(x, 110, 74, "#ffd27a"); }],
     salon: ["#5d6b46", "#1c2415", x => { for (let i = 0; i < 160; i += 12) { x.fillStyle = "rgba(255,240,190,.10)"; x.fillRect(i, 0, 5, 160); } win(x, 58, 10, 44, 46, "#ffe2a8"); lampe(x, 26, 48, "#ffc56b"); x.fillStyle = "#7a4a2a"; x.fillRect(118, 16, 28, 34); x.fillStyle = "#c9b27a"; x.fillRect(121, 19, 22, 28); }],
     bar: ["#5a3410", "#170b03", x => { x.fillStyle = "#2c1706"; x.fillRect(0, 24, 160, 5); x.fillRect(0, 62, 160, 5); for (let i = 0; i < 26; i++) { x.fillStyle = ["#d98a2b", "#6b9a4a", "#b5402a", "#e8d2a0", "#487a8a"][i % 5]; const y = i < 13 ? 8 : 44; x.fillRect((i % 13) * 12 + 4, y, 6, y ? 18 : 18); } for (const a of [30, 80, 130]) lampe(x, a, 34, "#ffb84d"); }],
     cuisine: ["#7d8f8c", "#22302f", x => { win(x, 12, 12, 52, 44, "#dff0ea"); x.fillStyle = "#4e625f"; x.fillRect(76, 10, 78, 40); x.fillStyle = "#93a8a2"; for (let i = 0; i < 3; i++) x.fillRect(79 + i * 25, 14, 21, 32); x.fillStyle = "#33423f"; x.fillRect(0, 84, 160, 6); lampe(x, 112, 66, "#ffe0a0"); }],
@@ -132,9 +133,10 @@ outgoingLight=mix(outgoingLight,vec3(.010,.006,.010)+vec3(1.,.70,.44)*fr*.62*cla
     if (horns) for (const o of horns.children) { const s = o.userData.s, z = -3, hh = f * 3, ww = hh * asp; o.position.set(s * (ww * (1.04) + (1 - S.horn) * 1.6), hh * .52 + (asp < .8 ? 0 : -.1) + (1 - S.horn) * .8 - (c > 0 && c < 1 ? c * .25 : 0), z); o.scale.setScalar(Math.min(.95, .55 * Math.max(.75, asp))); o.visible = S.horn > .02; }
     if (char) {
       const u = char.userData, H = u.H, P = u.P, m = u.m, L = S.lean, mood = S.mood, br = Math.sin(t * 1.7) * .012, inn = 1 - (1 - S.enter) ** 3;
+      if (m.chouette) { const q = t % 9; u.cou = ez(u.cou || 0, !S.talk && mood !== "touche" && q > 6.4 && q < 7.6 ? (Math.floor(t / 9) % 2 ? 1.25 : -1.25) : 0, 7, dt); } // il tourne la tête d'un coup, comme un hibou
       const hit = S.hit * S.hit, sc0 = 1 + (L - .2) * .16 - hit * .05; char.scale.setScalar(sc0); char.position.set(Math.sin(t * .5) * .03, -.05 + br - (1 - inn) * 2.6 - (L < 0 ? -L * .35 : 0), L * .9 - hit * 1.1); char.rotation.x = L * .09 - hit * .3; char.rotation.y = .2 + Math.sin(t * .33) * .05;
       const tgt = { neutre: [0, 0], fier: [-.12, .05], pique: [.02, -.1], colere: [.12, 0], peine: [.2, .13], touche: [-.05, -.06], perdu: [.32, 0], rire: [-.2, .06] }[mood] || [0, 0];
-      u.rx = ez(u.rx || 0, tgt[0], 6, dt); u.rz = ez(u.rz || 0, tgt[1], 5, dt); H.rotation.set(u.rx + Math.sin(t * 1.1) * .02 - hit * .5 + u.tk * .03 * Math.sin(t * 9), Math.sin(t * .47) * .09 + S.par[0] * .18, u.rz + Math.sin(t * .6) * .025 + hit * .15 * Math.sin(t * 40)); if (mood === "rire") H.position.y = Math.abs(Math.sin(t * 13)) * .06; else H.position.y = ez(H.position.y, 0, 8, dt);
+      u.rx = ez(u.rx || 0, tgt[0], 6, dt); u.rz = ez(u.rz || 0, tgt[1], 5, dt); H.rotation.set(u.rx + Math.sin(t * 1.1) * .02 - hit * .5 + u.tk * .03 * Math.sin(t * 9), Math.sin(t * .47) * .09 + S.par[0] * .18 + (u.cou || 0), u.rz + Math.sin(t * .6) * .025 + hit * .15 * Math.sin(t * 40)); if (mood === "rire") H.position.y = Math.abs(Math.sin(t * 13)) * .06; else H.position.y = ez(H.position.y, 0, 8, dt);
       const lv = S.level ? S.level() : null, want = S.talk ? (lv != null ? Math.min(1, lv * 3.4) : .35 + .5 * Math.abs(Math.sin(t * 11) * Math.sin(t * 6.3 + 1))) : mood === "rire" ? .7 : mood === "touche" ? .4 : 0; u.tk = ez(u.tk, want, 22, dt);
       if (P.machoire) { if (m.tent) P.machoire.scale.set(1 - u.tk * .15, 1 + u.tk * 1.1, 1 + u.tk * .2); else P.machoire.rotation.x = u.tk * (m.bec ? .34 : .30); }
       for (const n of ["oreilleD", "oreilleG"]) if (P[n]) { const s = n === "oreilleG" ? -1 : 1, d = mood === "touche" || mood === "perdu" ? .5 : mood === "colere" ? .3 : 0; P[n].rotation.z = ez(P[n].rotation.z, -s * d + s * Math.sin(t * 2.3 + s) * .03, 8, dt); P[n].rotation.x = ez(P[n].rotation.x, -d * .5, 8, dt); }

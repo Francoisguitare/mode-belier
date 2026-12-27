@@ -16,6 +16,26 @@ const CTXT = {
     ["Une machine à laver de quatorze mois. La réparation coûte 280 euros.", 2],
     ["Ton prêt est bloqué depuis un mois. C'est la quatrième « procédure » qu'on te cite.", 2]
   ],
+  dogme: [
+    ["Troisième prédiction depuis l'apéritif. Aucun enjeu, un gratin qui refroidit, des enfants qui écoutent.", 1],
+    ["Vous décidez ensemble. C'est la première fois qu'il s'y oppose, et il connaît bien vos clients.", 1],
+    ["Un bon copain. Il parle toujours comme ça, du café comme de la politique. Tu pars au ski samedi.", 0],
+    ["Il est nouveau, plutôt sympathique. L'équipe va décider dans dix minutes, à partir de ce qui se dit là.", 1],
+    ["Il a de vraies références. Tu vas peut-être signer 4 000 euros, et il n'a encore rien montré.", 1],
+    ["Les deux premières fois, il en était tout aussi sûr. Rien n'a été signé, et vous avez perdu trois semaines.", 1],
+    ["Il t'aime beaucoup, et il a eu peur de manquer toute sa vie. Ta décision est prise depuis un mois.", 1],
+    ["Il n'a rien apporté de nouveau depuis le début. Il parle seulement de plus en plus fort.", 2],
+    ["Quelqu'un que tu croises deux fois par an. Il n'est pas médecin, et tu n'avais rien demandé.", 2],
+    ["Une heure de discussion. Tu as dit trois fois que tu voyais ça autrement. Les autres regardent leur assiette.", 2],
+    ["Un client sérieux, un peu cassant. C'est la première fois qu'il critique ton travail.", 1],
+    ["Tu l'as écouté pendant deux réunions. Cette partie-là, c'est toi qui la diriges, et tu en réponds.", 2],
+    ["Vous vous dites bonjour depuis six ans. Elle a l'air d'avoir passé une mauvaise journée.", 1],
+    ["Tu as dit deux fois que tu avais une réserve. Personne ne l'a relevée. La décision part ce soir.", 2],
+    ["Il t'a déjà renvoyé deux fois chercher toi-même. Tu lui as demandé un lien, il n'est jamais venu.", 2],
+    ["Il a refusé ta proposition sans dire pourquoi. Tu l'as demandé une fois, et voici sa réponse.", 2],
+    ["C'est vrai, tu avais tort, et tu l'as reconnu à l'époque. Aujourd'hui, il s'agit d'autre chose.", 1],
+    ["Il est convaincu que tu avais seulement besoin de temps pour te ranger à son avis.", 1]
+  ],
   culpa: [
     ["Ta tante. Tu étais là les trois dimanches d'avant. Celui-ci, tu as besoin de dormir.", 1],
     ["Un bon ami. Il voudrait ta voiture pour la semaine, et tu en as besoin pour travailler.", 1],
