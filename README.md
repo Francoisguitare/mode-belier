@@ -27,6 +27,7 @@ En local : `python3 -m http.server` puis http://localhost:8000
 L'accueil tient sur un écran et n'a qu'un bouton, qui mène toujours à la bonne étape. Le reste est rangé dans Ressources et Progrès (`js/ecrans.js`).
 
 - `js/doigt.js` : les situations et les répliques du nouveau parcours.
+- `js/pourquoi.js` : les explications après chaque réponse. Elles ne citent que des phrases visibles à l'écran.
 - `js/accuse.js` : ses exercices, et l'analyse d'une phrase écrite par le joueur.
 - `js/cursus.js` : les deux parcours.
 - `lecons/*.md` : les leçons. Après une modification, `python3 outils/lecons.py` régénère `js/lecons.js`.

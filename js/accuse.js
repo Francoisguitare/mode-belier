@@ -4,6 +4,21 @@
 const VERA = { ok: "Touché", m: "Trop gentil", d: "À côté" };
 const nomA = n => NOMS[n] ? n : null, vouvoie = s => /\b(vous|votre|vos)\b/i.test(s);
 const pose = (qui, s, l) => `<div class="note qui ctx"><h3>${esc(qui)}</h3><p>${esc(s)}</p></div>${l ? `<div class="bulle">${esc(l)}</div>` : ""}`;
+// Ce que cachait la phrase d'en face, citée, puis le nom de cette façon de parler
+const saPhrase = (l, sens, nom) => { if (nom) croiser(nom); return `<div class="lui"><p><small>Sa phrase :</small> « ${esc(l)} »</p><p>${esc(sens)}</p>${nom ? `<details class="nomme"><summary><small>Cette façon de parler s'appelle</small><b>${esc(NOMS[nom][0])}</b></summary><p>${esc(NOMS[nom][5])}</p></details>` : ""}</div>`; };
+const pqAcote = d => {
+  const t = sansAcc(d), v = pointe(d), mot = v.z === "d" && v.c.startsWith("« ") && v.c.match(/^« ([^»]+) » vise/)?.[1];
+  if (/creve|virer|enfermer|je les jette|te couler|on va dehors|la nuit|cercueil|rien vu|je vous libere|je vous la fais avaler|mettre au bord|laisse au bord|a toute la famille|a tout le monde que|ton salaire|j'ecrirai pire/.test(t)) return "C'est une menace. L'autre pourra dire que c'est toi qui l'agresses, et ce qui a été fait passera après.";
+  if (mot) return `« ${mot} » : l'autre va répondre à l'insulte, et on ne parlera plus de ce qui a été fait.`;
+  if (/toujours|jamais|d'habitude|depuis|tous pareils|(casses|sabotes|rates|sur) tout|sur rien|tous les jours/.test(t)) return "Tu parles de tout, d'un coup. L'autre n'a qu'à citer une seule exception pour te donner tort. Reste sur cette fois-ci.";
+  if (/(^|[^a-z])(tu es|vous etes)(?![a-z])/.test(t)) return "Tu dis ce que l'autre est, et ça se discute. Dis ce que l'autre a fait, ça ne se discute pas.";
+  return "C'est une pique, et elle ne dit pas ce qui a été fait. L'autre va répondre à la pique, et oublier le reste.";
+};
+// Le cadre après une réponse : la tienne et ce qu'elle vaut, puis la phrase d'en face. x = [bonne, tiède, gentille, à côté]
+function noteRep(z, x, [sens, pOk, pP, pM], l, nom) {
+  const T = { ok: "Touché.", t: "Trop lent. Le moment est passé.", p: "Presque.", m: "Trop gentil.", d: "À côté." }, moi = { ok: x[0], p: x[1], m: x[2], d: x[3] }[z];
+  return `${moi ? `<p><small>Ta réponse :</small> « ${esc(moi)} »</p>` : ""}<p><b class="v ${z}">${T[z]}</b> ${esc({ ok: pOk, p: pP, m: pM, d: pqAcote(x[3]) }[z] || "")}</p>${z === "ok" ? "" : `<p><small>Il fallait :</small> <strong>« ${esc(x[0])} »</strong></p>`}${saPhrase(l, sens, nom)}`;
+}
 const HUMEUR = { culpa: "peine", sarca: "rire", intim: "colere", barat: "fier", dogme: "fier", passif: "pique", diver: "pique" };
 const temps = p => Promise.race([p, new Promise(r => app.addEventListener("temps", () => r(null), { once: true }))]);
 // Répétition espacée, comme noter() mais sans animal
@@ -14,7 +29,7 @@ const hOuvertes = () => SENTIER.filter(h => ouvert(h.id + "-vise")).map(h => h.i
 
 /* ---------- Pointe du doigt ---------- */
 async function viseUn(x, t, sec, vite) {
-  const [k, qui, s, l, g, m, d, why, c, nom] = x.it, p = $("#pan"); await face(k); if (!vivant(t)) return null; reecoute = null; Scene3D.lean(.4); Scene3D.mood(HUMEUR[k] || "neutre", 4);
+  const [k, qui, s, l, g, m, d, , c, nom] = x.it, [sens, pOk, pM] = PQ[x.h].v[x.i], p = $("#pan"); await face(k); if (!vivant(t)) return null; reecoute = null; Scene3D.lean(.4); Scene3D.mood(HUMEUR[k] || "neutre", 4);
   p.innerHTML = `${pose(qui, s, l)}<div class="chrono"><i id="chr"></i></div><div class="reps">${mix([[g, "ok"], [m, "m"], [d, "d"]]).map(([v, z]) => `<button class="rep" data-z="${z}">${esc(v)}</button>`).join("")}</div>`; p.scrollTop = 0;
   if (!vite) minuteur(sec && sec + Math.ceil((s.length + l.length) / 20), () => app.dispatchEvent(new CustomEvent("temps")));
   const b = await temps(clic(".rep", p)); stopMin(); if (!vivant(t)) return null; if (!b && vite) return { fini: 1 };
@@ -23,8 +38,9 @@ async function viseUn(x, t, sec, vite) {
   if (vite) { bas(); await wait(ok ? 650 : 1900); return vivant(t) ? { ok } : null; }
   // L'animal encaisse, avec une de ses réactions déjà enregistrées
   const F = ok ? (DUELS[k]?.fer || []).map((r, j) => [r, j]).filter(([r]) => vouvoie(g) ? !/\b(tu|t'as|toi)\b/i.test(r) : !vouvoie(r)) : [], re = F.length && rnd(F);
-  p.insertAdjacentHTML("beforeend", `${re ? `<div class="bulle">${esc(re[0])}</div>` : ""}<div class="note"><p><strong>${z === "t" ? "Trop lent. Le moment est passé." : `${VERA[z]}.`}</strong> ${esc(why)}</p>${nomme(nomA(nom))}<button class="cta" data-suite>Suivant</button></div>`); if (re) parler(k, "fer" + re[1]); bas(); await clic("[data-suite]", p); Son.stop(); Scene3D.S.talk = 0;
-  return vivant(t) ? { ok, rat: { q: l, k, b: g, w: why, moi: b?.firstChild.textContent, nom: nomA(nom) } } : null;
+bas(); await wait(ok ? 700 : 1100); if (!vivant(t)) return null;
+  p.innerHTML = `${re ? `<div class="bulle">${esc(re[0])}</div>` : ""}<div class="note">${noteRep(z, [g, "", m, d], [sens, pOk, "", pM], l, nomA(nom))}<button class="cta" data-suite>Suivant</button></div>`; if (re) parler(k, "fer" + re[1]); bas(); await clic("[data-suite]", p); Son.stop(); Scene3D.S.talk = 0;
+  return vivant(t) ? { ok, rat: { q: l, k, b: g, w: pOk, moi: b?.firstChild.textContent, nom: nomA(nom) } } : null;
 }
 async function viser(xs, t, sec, deja = 0, tot = xs.length) {
   let ok = 0; const rat = []; if (!deja) combo = 0; for (let i = 0; i < xs.length; i++) { const r = await viseUn(xs[i], t, sec); if (!r) return null; r.ok ? ok++ : rat.push(r.rat); $("#av").style.width = (deja + i + 1) / tot * 100 + "%"; }
@@ -84,7 +100,7 @@ function pointe(txt) {
 async function direMots(xs, t, deja = 0, tot = xs.length) {
   let ok = 0; const rat = [], p = $("#pan"); if (!deja) combo = 0; reecoute = null;
   for (let i = 0; i < xs.length; i++) {
-    const [k, qui, s, l, g, , , why, c] = xs[i].it; let essai = 0, bon = 0, moi = "", prec = ""; await face(k); if (!vivant(t)) return null; Scene3D.mood(HUMEUR[k] || "neutre", 6); Scene3D.lean(.5);
+    const [k, qui, s, l, g, , , , c] = xs[i].it, why = PQ[xs[i].h].v[xs[i].i][1]; let essai = 0, bon = 0, moi = "", prec = ""; await face(k); if (!vivant(t)) return null; Scene3D.mood(HUMEUR[k] || "neutre", 6); Scene3D.lean(.5);
     while (essai < 2 && !bon) {
       p.innerHTML = `${pose(qui, s, l)}${prec}<div class="saisie"><textarea id="rep" rows="2" maxlength="300" placeholder="Accuse, en une phrase" aria-label="Ton accusation">${esc(moi)}</textarea>${ecoute && !st.set.muet ? `<button class="rond mic" data-mic aria-label="Dicter">${ico("mic")}</button>` : ""}<button class="rond" data-env aria-label="Envoyer">${ico("go")}</button></div>${essai ? "" : `<button class="lien" data-voix>${st.set.muet ? "Je la dis dans ma tête" : "Je la dis à voix haute, sans écrire"}</button>`}`; if (essai) bas(); else p.scrollTop = 0;
       const ta = $("#rep"), t0 = performance.now(); let part = 0, mic = null; ta.oninput = () => part ||= performance.now() - t0; ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("[data-env]", p)?.click(); } };

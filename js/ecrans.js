@@ -36,7 +36,7 @@ function montagne() {
   z.innerHTML = `<div style="width:${L * e}px;height:${h}px;--m:${m * e}px"><svg viewBox="0 0 ${L} ${H}" aria-hidden="true">${corne(1)}${corne(-1)}<path d="${dome(18, 74, 150, 11)}Z" fill="#f9ecd4"/>${mont}<path class="che" d="M${P[0]}${S.join("")}"/>${S.map((c, i) => reste(SENTIER[i]) ? "" : `<path class="che on" d="M${P[i]}${c}"/>`).join("")}</svg>${SENTIER.map((q, i) => { const n = faits(q) / q.pas.length; return `<span class="ha ${i === ic ? "ici" : n === 1 ? "fait" : n ? "encours" : "loin"}" style="${pos(i)};--c:${q.col};--p:${n * 100}%"><span class="med">${n === 1 && i !== ic ? ico("ok") : vignette(q)}</span></span>`; }).join("")}<span class="repere ${ic === SENTIER.length - 1 ? "sous-lui" : ""}" style="${pos(dep)}"><em style="--dx:${P[ic][0] < 70 ? "-30%" : P[ic][0] > 285 ? "-66%" : "-50%"}">${portrait("belier")}Tu es ici</em></span></div>`;
   if (dep !== ic) { const r = $(".repere", z); r.getBoundingClientRect(); setTimeout(() => { r.style.cssText = pos(ic); }, 350); }
 }
-addEventListener("resize", () => montagne()); addEventListener("load", () => document.fonts?.ready.then(() => montagne()));
+addEventListener("load", () => { addEventListener("resize", () => montagne()); document.fonts?.ready.then(() => montagne()); });
 
 /* ---------- Ressources ---------- */
 const retour = () => `<div><button class="retour" data-p="ressources">${ico("gauche")}Ressources</button></div>`;
