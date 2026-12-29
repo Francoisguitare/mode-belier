@@ -160,5 +160,6 @@ const NLEC = {
   barat: "urgence flatterie negging connivence amorce pied porte peur hyper", r3: "ancre pied reclam", recrit: "reecrit inverse gaslight ignor contra poteaux minim milieu disque", r4: "reclam refus edredon", intim: "baculum voilee ultim domin homin defi transp limite", r5: "ancre porte milieu ultim nonsec",
   diver: "what tuquoque hareng ton darvo excuse minim disque", r6: "excuse aveu engage reactance", loup: "disque edredon desc sialors limite", s1: "argum calib refus", s2: "critique messje desc", s3: "assertion aveu"
 };
+NLEC.a12 = "limite ultim baculum"; NLEC.a13 = "limite populum tuquoque defi"; NLEC.a14 = "limite galerie inverse chantage";
 for (const k in NLEC) NLEC[k] = NLEC[k].split(" ");
 if (typeof module !== "undefined") module.exports = { NOMS, NREP, NMOVE, NLEC, GNOMS, ORIG };

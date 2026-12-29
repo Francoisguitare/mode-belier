@@ -6,7 +6,7 @@ L'idée du jeu : une accusation touche parce qu'elle est vraie et qu'elle vise c
 
 ## Le parcours
 
-11 haltes, 55 étapes : le doigt, le oui qui n'en est pas un, la litière, l'excuse, la patate chaude, les larmes, le retour à l'envoyeur, celui qui était sûr, la négociation, l'équipe, le sommet.
+14 haltes, 72 étapes : le doigt, le oui qui n'en est pas un, la litière, l'excuse, la patate chaude, les larmes, le retour à l'envoyeur, celui qui était sûr, la négociation, l'équipe, la suite, l'ado, les amis, le sommet.
 
 Dans chaque halte :
 
@@ -15,6 +15,8 @@ Dans chaque halte :
 - **Monter l'accusation** : le fait, le doigt, la patate. À la halte de la patate : trier à qui est le problème.
 - **Avec tes mots** : écrire, dicter ou dire sa propre accusation.
 - **Face à face** : garder le doigt levé pendant que l'autre cherche la sortie.
+
+Trois haltes parlent de la suite : la personne ne répare pas, tu fais quoi ? Une suite, c'est ce que le joueur fait, lui : en lien avec le problème, à sa portée, vraiment tenue, avec une porte pour revenir. On y trie aussi les suites, les punitions et le vent, et on y mesure jusqu'où aller avec un ami. Jamais de violence, jamais de vengeance.
 
 Le premier jeu (18 haltes, dix animaux de mauvaise foi, le dosage, la bonne foi, le lexique de 107 procédés) reste ouvert dans Ressources, avec les étoiles déjà gagnées.
 
@@ -28,6 +30,7 @@ L'accueil tient sur un écran et n'a qu'un bouton, qui mène toujours à la bonn
 
 - `js/doigt.js` : les situations et les répliques du nouveau parcours.
 - `js/pourquoi.js` : les explications après chaque réponse. Elles ne citent que des phrases visibles à l'écran.
+- `js/suite.js` : les trois haltes sur la suite, avec leurs explications.
 - `js/accuse.js` : ses exercices, et l'analyse d'une phrase écrite par le joueur.
 - `js/cursus.js` : les deux parcours.
 - `lecons/*.md` : les leçons. Après une modification, `python3 outils/lecons.py` régénère `js/lecons.js`.
