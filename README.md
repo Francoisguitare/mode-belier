@@ -30,3 +30,10 @@ L'accueil tient sur un écran et n'a qu'un bouton, qui mène toujours à la bonn
 - `js/accuse.js` : ses exercices, et l'analyse d'une phrase écrite par le joueur.
 - `js/cursus.js` : les deux parcours.
 - `lecons/*.md` : les leçons. Après une modification, `python3 outils/lecons.py` régénère `js/lecons.js`.
+
+## Claude dans le jeu
+
+Dans l'appli Claude, l'adversaire et le juge marchent tout seuls. Sur GitHub Pages, chacun colle sa propre clé d'API (Progrès, Réglages, « Claude dans le jeu »). La clé reste dans le navigateur, à part de la sauvegarde, et ne part que vers `api.anthropic.com`. Ne jamais mettre de clé dans ce dépôt.
+
+- `js/ia.js` : la connexion, les erreurs, le compteur de dépense, la voix du téléphone.
+- `js/anthropic.min.js` : le SDK officiel, chargé seulement quand une clé est là. Pour le refaire : un fichier `e.js` contenant `import Anthropic from "@anthropic-ai/sdk"; window.AnthropicSDK = Anthropic;`, puis `npx esbuild e.js --bundle --minify --format=iife --platform=browser --target=es2021`.
