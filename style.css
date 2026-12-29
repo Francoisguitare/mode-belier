@@ -199,3 +199,5 @@ textarea,input[type=text],select{width:100%;background:var(--os);color:var(--enc
 .pts{gap:3px}.pts li{flex:0 1 20px;height:auto;aspect-ratio:1}.pts .now{flex:none;height:36px}.pts svg.i{width:65%;height:65%}
 .un-c{background:color-mix(in srgb,var(--c) 84%,#1f0408)}.moi.sous-lui em{bottom:auto;top:calc(var(--m)*.78 + 9px)}.moi.sous-lui::after{bottom:auto;top:calc(var(--m)*.78 + 1px);border-top:0;border-bottom:9px solid var(--cloche)}
 .hal .lrow.now>i{background:var(--encre)}.res{min-height:64px}
+.sep{font-size:18px;margin:22px 0 10px}
+.patates button{transition:opacity .2s}.patates button:disabled{opacity:.4}.patates button.ok{background:var(--bon);color:#12240a;opacity:1}.patates button.d{background:var(--dur);color:#320b00;opacity:1}

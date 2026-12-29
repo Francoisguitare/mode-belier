@@ -1,26 +1,22 @@
 # Mode bélier
 
-Un jeu pour apprendre à tenir bon face à la mauvaise foi, sans devenir agressif, et à garder de la douceur avec ceux qui la méritent.
+Un jeu pour les gens trop gentils : apprendre à accuser. Montrer du doigt celui qui l'a fait, rendre la responsabilité à qui elle appartient, et ne plus lâcher la phrase.
 
-Dix adversaires en feutrine, une manœuvre chacun : le flou, la certitude (ceux qui ont toujours raison), la culpabilité, le sarcasme, le passif-agressif, le baratin, l'histoire réécrite, l'intimidation, la diversion, et le loup qui mélange tout. Un onzième personnage, le chien, est de bonne foi : lui, il faut l'écouter.
+L'idée du jeu : une accusation touche parce qu'elle est vraie et qu'elle vise ce que l'autre a fait. « Trop gentil » lui permet de s'en sortir. « À côté » (insulte, généralité, menace) aussi.
 
-## Le cursus
+## Le parcours
 
-18 haltes, 107 étapes, du camp de base au sommet. Une halte, c'est une leçon à lire, puis des exercices.
+11 haltes, 55 étapes : le doigt, le oui qui n'en est pas un, la litière, l'excuse, la patate chaude, les larmes, le retour à l'envoyeur, celui qui était sûr, la négociation, l'équipe, le sommet.
 
-- **Leçons** : 27 textes longs, avec des dialogues, des exemples et un quiz.
-- **Lire** : reconnaître la manœuvre.
-- **Riposter** : choisir la réponse ferme, ni molle ni agressive.
-- **Dégraisser** : enlever les excuses et les justifications.
-- **Voix haute** : dire la phrase pour de vrai.
-- **Doser** : choisir entre quatre crans (laine, clair, net, corne) selon la personne et ce qui s'est déjà passé.
-- **Garder ou couper** : trier les mots qui réchauffent et les mots qui affaiblissent.
-- **Bonne foi** : distinguer quelqu'un d'honnête de quelqu'un qui esquive.
-- **Monter et redescendre** : changer de cran pendant la conversation.
-- **Comment ça s'appelle ?** : mettre un nom sur chaque procédé. Le lexique en compte 107, avec une définition, un exemple et une réponse possible (`js/noms.js`).
-- **Fait, avis ou pari** : ranger une affirmation avant d'y répondre.
-- **Du nouveau ?** : pendant que l'autre insiste, distinguer une vraie raison d'une voix qui monte.
-- **Duel** : tenir jusqu'au bout.
+Dans chaque halte :
+
+- **Une leçon** à lire, avec des dialogues et un quiz.
+- **Pointe du doigt** : trois réponses, une seule touche.
+- **Monter l'accusation** : le fait, le doigt, la patate. À la halte de la patate : trier à qui est le problème.
+- **Avec tes mots** : écrire, dicter ou dire sa propre accusation.
+- **Face à face** : garder le doigt levé pendant que l'autre cherche la sortie.
+
+Le premier jeu (18 haltes, dix animaux de mauvaise foi, le dosage, la bonne foi, le lexique de 107 procédés) reste ouvert dans Ressources, avec les étoiles déjà gagnées.
 
 ## Côté technique
 
@@ -30,4 +26,7 @@ En local : `python3 -m http.server` puis http://localhost:8000
 
 L'accueil tient sur un écran et n'a qu'un bouton, qui mène toujours à la bonne étape. Le reste est rangé dans Ressources et Progrès (`js/ecrans.js`).
 
-Les leçons s'écrivent dans `lecons/*.md`. Après une modification, `python3 outils/lecons.py` régénère `js/lecons.js`.
+- `js/doigt.js` : les situations et les répliques du nouveau parcours.
+- `js/accuse.js` : ses exercices, et l'analyse d'une phrase écrite par le joueur.
+- `js/cursus.js` : les deux parcours.
+- `lecons/*.md` : les leçons. Après une modification, `python3 outils/lecons.py` régénère `js/lecons.js`.

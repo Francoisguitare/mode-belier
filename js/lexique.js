@@ -11,7 +11,7 @@ function nomme(id, ouvre) {
   return `<details class="nomme" ${neuf || ouvre ? "open" : ""}><summary><small>Ça s'appelle</small><b>${esc(n[0])}</b></summary><p>${esc(n[5])}</p></details>`;
 }
 const fiche = (id, plus = "") => { const n = NOMS[id]; return `<b>${esc(n[0])}</b>${n[1] ? `<small>${esc(n[1])}</small>` : ""}<p>${esc(n[5])}</p>${plus}`; };
-const nomsHalte = h => [...new Set([...(NREP.i[h.id] || []), ...(NREP.d[h.id] || []), ...(NREP.t[h.id] || []), ...h.pas.filter(estLecon).flatMap(p => NLEC[p.slice(2)] || [])])].filter(x => NOMS[x]);
+const nomsHalte = h => [...new Set([...(h.acc ? [...ACC[h.id].vise.map(v => v[9]), ...ACC[h.id].duel.r.map(r => r[6])] : []), ...(NREP.i[h.id] || []), ...(NREP.d[h.id] || []), ...(NREP.t[h.id] || []), ...h.pas.filter(estLecon).flatMap(p => NLEC[p.slice(2)] || [])])].filter(x => NOMS[x]);
 const blocNoms = L => `<div class="fiches">${L.map(id => `<details class="fnom"><summary><b>${esc(NOMS[id][0])}</b></summary>${ficheD(id)}</details>`).join("")}</div>`;
 const ficheD = id => { const n = NOMS[id]; return `<div class="fd">${n[1] ? `<p class="aka">On dit aussi : ${esc(n[1])}</p>` : ""}<p>${esc(n[5])}</p><p class="fx">${n[3] === "toi" ? "Par exemple" : n[3] === "parade" ? "Tu dis" : "Tu entends"} : ${n[3] === "toi" ? esc(n[6]) : `« ${esc(n[6])} »`}</p><p class="fr"><small>${n[3] === "parade" ? "Ou bien" : n[3] === "toi" ? "Ce qui aide" : "Tu peux répondre"}</small>${esc(n[7])}</p><p class="or">${ORIG[n[2]]}</p></div>`; };
 

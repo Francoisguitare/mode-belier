@@ -396,8 +396,20 @@ const MISSIONS = [
  ["Qu'est-ce qui te fait dire ça ?","Pose la question à quelqu'un de très sûr. Puis écoute vraiment : il te montre quelque chose, ou il se vexe ?",1],
  ["Du nouveau ?","Pendant un désaccord, demande-toi en silence : est-ce qu'il y a du nouveau ? S'il n'y en a pas, redis la même phrase, avec les mêmes mots.",2],
  ["Le désaccord qui reste ouvert","Finis une discussion par : « on ne sera pas d'accord, et ça me va ». Parle d'autre chose, et n'y reviens pas de la journée.",3],
- ["Trois noms dans la journée","Repère trois procédés et nomme-les dans ta tête : un modalisateur, une prétérition, une antiphrase, ce qui passe. Tu ne dis rien à personne.",1]
+ ["Trois noms dans la journée","Repère trois procédés et nomme-les dans ta tête : un modalisateur, une prétérition, une antiphrase, ce qui passe. Tu ne dis rien à personne.",1],
+ ["Le « on » interdit","Pendant une journée, quand quelqu'un n'a pas fait quelque chose, ne dis pas « on a oublié ». Dis « tu as oublié ».",1],
+ ["Je vois bien","Quelqu'un te répond « on verra » ou « normalement ». Réponds : « Je vois bien que tu n'as pas envie. » Puis tais-toi, et regarde ce qui sort.",2],
+ ["Pas à ta place","Quelqu'un n'a pas fait sa part. Ne la fais pas. Dis-lui : « Tu ne l'as pas fait. » La chose reste là où elle est.",2],
+ ["Trois secondes","La prochaine fois qu'on te manque de parole, dis-le dans les trois secondes. Une seule phrase, qui commence par « tu ».",3],
+ ["La patate rendue","On te pose un problème qui n'est pas à toi. Demande : « Et toi, tu comptes faire quoi ? » N'offre aucune solution.",2],
+ ["Le compte","Quelqu'un recommence. Donne le nombre, sans hausser la voix : « C'est la troisième fois. »",2],
+ ["Je ne console pas","Tu dis à quelqu'un ce qu'il a fait, et ça lui fait de la peine. Attends dix minutes avant de réconforter.",3],
+ ["Ma part, puis la tienne","On te retourne l'accusation. Reconnais ta part en trois mots, et reviens : « Oui, c'est vrai. Et toi, tu n'as pas envoyé le dossier. »",3],
+ ["L'addition","Quelqu'un s'est trompé, et ça t'a coûté du temps ou de l'argent. Dis-lui combien. Un chiffre, sans commentaire.",2],
+ ["Le contre-pied","Une fois dans la journée, accuse quelqu'un d'avoir bien agi : « Toi, tu as tenu parole. » Le doigt sert aussi à ça.",1]
 ];
+// À partir d'ici, les missions du parcours « Pointer du doigt »
+const MISSION0 = MISSIONS.length - 10;
 
 const RANKS = [[1,"Agneau"],[3,"Jeune bélier"],[6,"Tête dure"],[10,"Bélier"],[15,"Bélier de combat"],[21,"Vieux cornu"],[28,"Chef de troupeau"]];
 

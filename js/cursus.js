@@ -1,7 +1,22 @@
-// Le cursus : 18 haltes sur un sentier de montagne. « L-xx » = leçon à lire, le reste = exercices.
+// Les parcours. SENTIER : pointer du doigt (11 haltes, celui de l'accueil). ANCIEN : les animaux et les refuges (18 haltes, rangé dans Ressources).
+// « L-xx » = leçon à lire, le reste = exercices.
 // Ne jamais renommer un identifiant d'étape : la progression du joueur est enregistrée dessus.
 const animalPas = k => [`L-${k}`, ...[0, "nom", 1, 2, 3, 4].map(i => `${k}-${i}`)], refugePas = k => [`L-${k}`, `${k}-dose`, `${k}-ech`];
+const accPas = (n, x = "monte") => [`L-a${n[0]}`, ...["vise", x, "dire", "face"].map(p => `${n[1]}-${p}`)];
 const SENTIER = [
+  { id: "doigt", po: "vieux", t: "Le doigt", s: "Dire « tu », et s'arrêter", col: "#a8541c", x: 276, y: 676, sait: "Dire qui a fait quoi, tout de suite, en une phrase.", d: "« Il y a eu une erreur », « on aurait dû », « c'est dommage ». Ces phrases cachent quelqu'un. Tu apprends à le montrer.", pas: accPas([1, "doigt"]) },
+  { id: "oui", po: "flou", t: "Ni oui ni non", s: "« Je vois bien que… »", col: "#6b4a86", x: 104, y: 664, sait: "Dire tout haut le non que l'autre n'ose pas te dire.", d: "On te laisse dans le flou, et tu attends. Tu apprends à lire la conduite de l'autre, et à la lui dire.", pas: accPas([2, "oui"]) },
+  { id: "litiere", po: "diver", t: "La litière des chats", s: "Il devait le faire", col: "#b4662a", x: 150, y: 560, sait: "Accuser quelqu'un qui « a oublié », et ne pas le faire à sa place.", d: "Il devait le faire, il ne l'a pas fait, et c'est toi qui ramasses. Tu apprends à dire ce que son oubli raconte.", pas: accPas([3, "litiere"]) },
+  { id: "excuse", po: "recrit", t: "Toujours une excuse", s: "Fermer la sortie", col: "#4f6f3a", x: 288, y: 500, sait: "Montrer le moment où il pouvait faire autrement.", d: "La poisse, le dos, l'ordinateur. L'excuse est parfois vraie. Tu apprends à viser ce qu'elle n'explique pas.", pas: accPas([4, "excuse"]) },
+  { id: "patate", po: "barat", t: "La patate chaude", s: "Rendre ce qui est à l'autre", col: "#a06a14", x: 206, y: 450, sait: "Voir la patate arriver, et la rendre avant qu'elle refroidisse.", d: "On te pose un problème sur les genoux avec un sourire. Tu apprends à savoir à qui il est, et à le lui rendre.", pas: accPas([5, "patate"], "trie") },
+  { id: "larmes", po: "culpa", t: "Les larmes", s: "Rester sur ta phrase", col: "#35707a", x: 74, y: 420, sait: "Laisser l'autre être triste sans retirer ce que tu as dit.", d: "Tu accuses, et l'autre s'effondre. D'habitude, tu consoles, et c'est fini. Tu apprends à voir la peine, et à garder le doigt levé.", pas: accPas([6, "larmes"]) },
+  { id: "retour", po: "sarca", t: "« Et toi, alors ? »", s: "Il retourne l'accusation", col: "#b23a48", x: 150, y: 330, sait: "Reconnaître ta part en trois mots, et ramener le doigt sur l'autre.", d: "Ton ton, ton caractère, ta faute de la semaine dernière. Tu apprends à ne pas lâcher le sujet.", pas: accPas([7, "retour"]) },
+  { id: "sur", po: "dogme", t: "Il en était sûr", s: "Accuser l'aplomb", col: "#7a5230", x: 278, y: 330, sait: "Relire à quelqu'un ce qu'il avait juré, et ce que ça t'a coûté.", d: "Il affirme, il se trompe, et il passe à la suite. Tu apprends à lui présenter l'addition.", pas: accPas([8, "sur"]) },
+  { id: "nego", po: "intim", t: "Pas sérieux", s: "Clients, vendeurs, prestataires", col: "#5f6b2b", x: 214, y: 236, sait: "Dire à quelqu'un ce qu'il est en train de te faire, et garder ton prix.", d: "Celui qui signe et qui discute après, celui qui rate deux rendez-vous. Tu apprends à négocier en montrant sa conduite.", pas: accPas([9, "nego"]) },
+  { id: "equipe", po: "passif", t: "Mener", s: "Demander des comptes", col: "#7b3f6d", x: 128, y: 168, sait: "Dire à quelqu'un qu'il n'a pas fait son travail, et le laisser le réparer.", d: "Un chef trop gentil finit par faire le travail de tout le monde. Tu apprends à rendre à chacun le sien.", pas: accPas([10, "equipe"]) },
+  { id: "sommet", po: "loup", t: "Le sommet", s: "Toutes les ficelles à la fois", col: "#c08a1e", x: 180, y: 66, sait: "Garder le doigt levé quand on essaie tout pour te le faire baisser.", d: "Le loup connaît toutes les sorties. Tu les connais aussi.", pas: accPas([11, "sommet"]) }
+].map(h => ({ ...h, acc: 1 }));
+const ANCIEN = [
   { id: "camp", d: "Avant d'affronter qui que ce soit : ce que tes mots font aux gens, et comment savoir à qui tu parles.", ic: "tente", t: "Camp de base", s: "La laine et les cornes", col: "#a8541c", x: 298, y: 676, sait: "Garder tes formes là où elles font du bien, et les enlever là où elles te coûtent.", pas: ["L-b1", "L-b2", "camp-gras", "L-b3", "L-b4", "camp-foi", "L-b5", "camp-dose", "L-b6", "camp-ech"] },
   { id: "flou", x: 190, y: 692, sait: "Obtenir une date, un chiffre ou un nom de quelqu'un qui tourne autour.", pas: animalPas("flou") },
   // libre : ouverte dès le début, sans avoir fini ce qui précède
@@ -22,7 +37,7 @@ const SENTIER = [
   { id: "loup", x: 226, y: 166, sait: "Tenir quand tout arrive en même temps.", pas: ["L-loup", "loup-0", "loup-nom", "loup-1", "loup-2"] },
   { id: "som", d: "Tu connais toutes les manœuvres. Il reste à mener des gens qui n'en font pas.", ic: "drapeau", t: "Le sommet", s: "Mener", col: "#c08a1e", x: 180, y: 66, sait: "Décider, annoncer, recadrer et réparer, avec la bonne dose à chaque fois.", pas: ["L-s1", "L-s2", "L-s3", "som-dose", "som-ech"] }
 ];
-for (const h of SENTIER) { const f = FAM[h.id]; if (f) { h.an = h.id; h.t = f.an; h.s = f.nom; h.col = f.col; h.d = `${f.fait} ${f.signe}`; } h.pas = h.pas.filter(p => !p.startsWith("L-") || LECONS[p.slice(2)]); }
+for (const h of [...SENTIER, ...ANCIEN]) { const f = FAM[h.id]; if (f) { h.an = h.id; h.t = f.an; h.s = f.nom; h.col = f.col; h.d = `${f.fait} ${f.signe}`; } h.pas = h.pas.filter(p => !p.startsWith("L-") || LECONS[p.slice(2)]); }
 
 // Les quatre crans : de la laine à la corne
 const CRANS = [
@@ -42,4 +57,4 @@ const MOTSF = {
   r: { n: "Rabais", d: "Je suis sûrement bête, mais… C'est pas grave, hein.", garde: "", coupe: "Tu baisses toi-même la valeur de ce que tu dis. Personne ne te l'avait demandé." },
   s: { n: "Porte de sortie", d: "Si jamais tu as le temps. Sinon, tant pis.", garde: "Ta demande est un vrai souhait, pas un besoin. Tu peux laisser la porte ouverte.", coupe: "Tu annules ta demande dans la phrase où tu la fais." }
 };
-if (typeof module !== "undefined") module.exports = { SENTIER, CRANS, MOTSF };
+if (typeof module !== "undefined") module.exports = { SENTIER, ANCIEN, CRANS, MOTSF };
